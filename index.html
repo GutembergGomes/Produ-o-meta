@@ -178,11 +178,112 @@
       font-size: .96rem;
     }
 
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+
+    .safra-switcher {
+      display: grid;
+      gap: 5px;
+      align-content: center;
+      min-width: 250px;
+      min-height: 58px;
+      padding: 8px 12px;
+      border: 1px solid var(--workspace-border);
+      border-left: 5px solid var(--blue);
+      background: var(--surface);
+      border-radius: var(--radius);
+    }
+
+    .safra-switcher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .safra-switcher-head span {
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .safra-switcher-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .safra-switcher select {
+      min-height: 34px;
+      padding: 4px 8px;
+      font-weight: 800;
+      min-width: 132px;
+    }
+
+    .safra-switcher button {
+      min-height: 34px;
+      padding: 0 10px;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    .safra-plan-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(140px, 190px)) auto;
+      gap: 10px;
+      align-items: end;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .safra-options-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .safra-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 650;
+      text-transform: none;
+      cursor: pointer;
+    }
+
+    .safra-check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      margin-top: 1px;
+      flex: 0 0 auto;
+    }
+
+    .safra-month-input {
+      min-width: 110px;
+      min-height: 34px;
+      padding: 5px 8px;
+      font-weight: 700;
+    }
+
     .plant-lock {
       display: grid;
       gap: 3px;
       align-content: center;
-      min-width: 190px;
+      min-width: 160px;
       min-height: 58px;
       padding: 9px 14px;
       border-left: 5px solid var(--green);
@@ -1605,6 +1706,19 @@
         grid-template-columns: 1fr;
       }
 
+      .header-controls {
+        justify-content: stretch;
+      }
+
+      .safra-switcher,
+      .plant-lock {
+        flex: 1 1 100%;
+      }
+
+      .safra-plan-controls {
+        grid-template-columns: 1fr;
+      }
+
       .dashboard-filter {
         grid-template-columns: 1fr;
       }
@@ -1737,9 +1851,23 @@
         <h1>Produção Diária da Cambuí</h1>
         <p class="subtitle">Colheita própria por total da frente, cana recebida de outras unidades, transporte próprio por caminhão e terceiro por total.</p>
       </div>
-      <div class="plant-lock" aria-label="Usina fixa">
-        <span>Usina fixa</span>
-        <strong>Cambuí</strong>
+      <div class="header-controls">
+        <div class="safra-switcher" aria-label="Controle de safra">
+          <div class="safra-switcher-head">
+            <span>Ano da safra</span>
+            <span class="status-pill good" id="headerSafraStatusPill">Ativa</span>
+          </div>
+          <div class="safra-switcher-row">
+            <select id="activeSafraSelect" aria-label="Selecionar ano da safra">
+              <option value="2026">Safra 2026</option>
+            </select>
+            <button class="btn-primary" id="openNewSafraBtn" type="button">+ Nova safra</button>
+          </div>
+        </div>
+        <div class="plant-lock" aria-label="Usina fixa">
+          <span>Usina fixa</span>
+          <strong>Cambuí</strong>
+        </div>
       </div>
     </div>
   </header>
@@ -3248,35 +3376,53 @@
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Planejamento Safra 2026</h2>
-          <span class="status-pill">Cambuí</span>
+          <h2 id="safraPlanTitle">Planejamento Safra 2026</h2>
+          <span class="status-pill" id="safraPlanPill">Cambuí · Safra 2026</span>
         </div>
         <div class="panel-body">
           <div class="advanced-metrics">
             <div class="goal-metric">
               <span>Moagem tcd</span>
-              <strong>12.000</strong>
+              <strong id="safraMetricTcd">12.000</strong>
             </div>
             <div class="goal-metric">
               <span>Início safra</span>
-              <strong>23/04/26</strong>
+              <strong id="safraMetricStart">23/04/26</strong>
             </div>
             <div class="goal-metric">
               <span>Término safra</span>
-              <strong>22/10/26</strong>
+              <strong id="safraMetricEnd">22/10/26</strong>
             </div>
             <div class="goal-metric">
               <span>Dias de safra</span>
-              <strong>183</strong>
+              <strong id="safraMetricDays">183</strong>
             </div>
             <div class="goal-metric">
               <span>Moagem total</span>
-              <strong>1.946.206</strong>
+              <strong id="safraMetricTotal">1.946.206</strong>
+            </div>
+          </div>
+          <div class="safra-plan-controls">
+            <div class="field">
+              <label for="safraPlanStartInput">Início da safra</label>
+              <input id="safraPlanStartInput" type="date">
+            </div>
+            <div class="field">
+              <label for="safraPlanEndInput">Término da safra</label>
+              <input id="safraPlanEndInput" type="date">
+            </div>
+            <div class="field">
+              <label for="safraPlanTcdInput">Moagem tcd prevista</label>
+              <input id="safraPlanTcdInput" type="number" min="0" step="any" placeholder="12000">
+            </div>
+            <div class="actions">
+              <button class="btn-secondary" id="applySafraPlanDatesBtn" type="button">Atualizar meses</button>
+              <button class="btn-primary" id="saveSafraPlanBtn" type="button">Salvar planejamento</button>
             </div>
           </div>
         </div>
         <div class="table-wrap" id="safraRealMonthWrap"></div>
-        <div class="table-wrap">
+        <div class="table-wrap" id="safra2026ReferenceTableWrap">
           <table>
             <thead>
               <tr>
@@ -3336,6 +3482,21 @@
           <input class="file-input" id="importFile" type="file" accept="application/json,.json">
         </div>
       </div>
+
+      <section class="panel" id="safraManagerPanel">
+        <div class="panel-head">
+          <h2>Gestão de Safras (Troca de Ano)</h2>
+          <span class="status-pill good" id="safraManagerStatusPill">Safra ativa: 2026</span>
+        </div>
+        <div class="panel-body">
+          <p class="section-note">Cada ano de safra possui sua própria base separada no navegador e no Firebase. Quando finalizar uma safra (ex.: 2026), crie a próxima (ex.: 2027) mantendo todos os dados anteriores preservados para consulta, relatórios e backup.</p>
+          <div class="history-actions" style="justify-content: flex-start; margin-bottom: 12px;">
+            <button class="btn-primary" id="openSafraModalFromHistoryBtn" type="button">+ Iniciar nova safra</button>
+            <button class="btn-secondary" id="toggleCurrentSafraStatusBtn" type="button">Finalizar safra atual</button>
+          </div>
+          <div class="table-wrap" id="safraManagerTableWrap"></div>
+        </div>
+      </section>
 
       <section class="panel">
         <div class="panel-head">
@@ -3413,6 +3574,66 @@
   <datalist id="fleetOptions"></datalist>
   <datalist id="machineFleetOptions"></datalist>
 
+  <dialog class="import-dialog" id="safraModal" aria-labelledby="safraModalTitle">
+    <div class="panel-head">
+      <h2 id="safraModalTitle">Iniciar nova safra</h2>
+      <span class="status-pill good" id="safraModalCurrentPill">Safra atual: 2026</span>
+    </div>
+    <div class="panel-body">
+      <p class="section-note" id="safraModalNote">Todos os dados da safra atual (lançamentos diários, pátio, paradas, reduções, máquinas e fechamentos) permanecerão salvos no navegador e no Firebase. A nova safra começará limpa para receber os novos lançamentos.</p>
+      <div class="manual-grid">
+        <div class="field">
+          <label for="newSafraYearInput">Ano da nova safra</label>
+          <input id="newSafraYearInput" type="number" min="2020" max="2100" step="1" value="2027">
+        </div>
+        <div class="field">
+          <label for="newSafraStartInput">Início da safra</label>
+          <input id="newSafraStartInput" type="date" value="2027-04-23">
+        </div>
+        <div class="field">
+          <label for="newSafraEndInput">Término da safra</label>
+          <input id="newSafraEndInput" type="date" value="2027-10-22">
+        </div>
+      </div>
+      <div class="manual-grid" style="margin-top: 10px;">
+        <div class="field">
+          <label for="newSafraTcdInput">Moagem diária prevista (tcd)</label>
+          <input id="newSafraTcdInput" type="number" min="0" step="any" value="12000">
+        </div>
+        <div class="field">
+          <label for="newSafraDailyPlannedInput">Média planejada/dia (t)</label>
+          <input id="newSafraDailyPlannedInput" type="number" min="0" step="any" value="10635">
+        </div>
+      </div>
+      <div class="safra-options-list">
+        <label class="safra-check-item">
+          <input id="newSafraCloseCurrentCheck" type="checkbox" checked>
+          <span id="newSafraCloseCurrentLabel">Marcar a Safra 2026 como <strong>Finalizada</strong> (os dados continuam salvos para consulta e relatórios)</span>
+        </label>
+        <label class="safra-check-item">
+          <input id="newSafraBackupCurrentCheck" type="checkbox" checked>
+          <span id="newSafraBackupCurrentLabel">Baixar arquivo de backup JSON da Safra 2026 antes de criar a nova safra</span>
+        </label>
+        <label class="safra-check-item">
+          <input id="newSafraCopyTargetsCheck" type="checkbox" checked>
+          <span>Copiar Metas Diárias (frentes próprias, terceiras, transporte e cana externa) para a nova safra</span>
+        </label>
+        <label class="safra-check-item">
+          <input id="newSafraCopyNeedCmCheck" type="checkbox" checked>
+          <span>Copiar parâmetros de Necessidade CM para a nova safra</span>
+        </label>
+        <label class="safra-check-item">
+          <input id="newSafraCopyPlanPatternCheck" type="checkbox">
+          <span>Copiar volumes mensais planejados da safra atual (ajustando as datas para o novo ano)</span>
+        </label>
+      </div>
+    </div>
+    <div class="import-dialog-actions">
+      <button class="btn-secondary" id="cancelSafraModalBtn" type="button">Cancelar</button>
+      <button class="btn-primary" id="confirmCreateSafraBtn" type="button">Criar e abrir Safra 2027</button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -3441,6 +3662,12 @@
     const AUDIT_LOG_KEY = "cambui.daily.production.audit.v1";
     const PENDING_SYNC_KEY = "cambui.daily.production.pending.sync.v1";
     const DAILY_APPROVALS_KEY = "cambui.daily.production.approvals.v1";
+    const DEFAULT_SAFRA_YEAR = 2026;
+    const ACTIVE_SAFRA_KEY = "cambui.daily.production.active.safra.v1";
+    const SAFRAS_REGISTRY_KEY = "cambui.daily.production.safras.registry.v1";
+    const SAFRA_PLAN_KEY = "cambui.daily.production.safra.plan.v1";
+    const SAFRA_PLAN_SYNC_KEY = "cambui.daily.production.safra.plan.sync.v1";
+    const MONTH_SHORT_LABELS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
     const MAX_AUTO_BACKUPS = 12;
     const MAX_AUDIT_LOG = 80;
     const MAX_PENDING_SYNCS = 200;
@@ -3511,7 +3738,7 @@
       "Colhedora 4003-02"
     ];
 
-    const safraPlanMonths = [
+    const defaultSafra2026Months = [
       { key: "2026-04", label: "Abr", start: "2026-04-23", end: "2026-04-30", days: 8, planned: 68064 },
       { key: "2026-05", label: "Mai", start: "2026-05-01", end: "2026-05-31", days: 31, planned: 333498 },
       { key: "2026-06", label: "Jun", start: "2026-06-01", end: "2026-06-30", days: 30, planned: 323640 },
@@ -3520,6 +3747,246 @@
       { key: "2026-09", label: "Set", start: "2026-09-01", end: "2026-09-30", days: 30, planned: 325368 },
       { key: "2026-10", label: "Out", start: "2026-10-01", end: "2026-10-22", days: 22, planned: 202042 }
     ];
+
+    function normalizeSafraYear(value) {
+      const parsed = Math.trunc(Number(value));
+      if (Number.isFinite(parsed) && parsed >= 2020 && parsed <= 2100) return parsed;
+      return DEFAULT_SAFRA_YEAR;
+    }
+
+    function safraStorageKey(baseKey, year = activeSafraYear) {
+      const cleanYear = normalizeSafraYear(year);
+      return cleanYear === DEFAULT_SAFRA_YEAR ? baseKey : `${baseKey}.safra.${cleanYear}`;
+    }
+
+    function buildSafraMonthsFromRange(startDate, endDate, options = {}) {
+      const cleanStart = /^\d{4}-\d{2}-\d{2}$/.test(String(startDate || "")) ? String(startDate) : `${normalizeSafraYear(options.year)}-04-23`;
+      const cleanEnd = /^\d{4}-\d{2}-\d{2}$/.test(String(endDate || "")) ? String(endDate) : `${normalizeSafraYear(options.year)}-10-22`;
+      const [startStr, endStr] = cleanStart <= cleanEnd ? [cleanStart, cleanEnd] : [cleanEnd, cleanStart];
+      const [startYear, startMonth] = startStr.split("-").map(Number);
+      const [endYear, endMonth] = endStr.split("-").map(Number);
+      const dailyPlanned = Math.max(0, Number(options.dailyPlanned ?? 10635) || 0);
+      const existingByKey = new Map((options.existingMonths || []).map((item) => [String(item.key || ""), item]));
+      const existingByMonthNumber = new Map((options.existingMonths || []).map((item) => [String(item.key || "").slice(5, 7), item]));
+      const months = [];
+      let cursorYear = startYear;
+      let cursorMonth = startMonth;
+      let guard = 0;
+
+      while ((cursorYear < endYear || (cursorYear === endYear && cursorMonth <= endMonth)) && guard < 24) {
+        guard += 1;
+        const mm = String(cursorMonth).padStart(2, "0");
+        const key = `${cursorYear}-${mm}`;
+        const lastDay = new Date(cursorYear, cursorMonth, 0).getDate();
+        const monthFirst = `${cursorYear}-${mm}-01`;
+        const monthLast = `${cursorYear}-${mm}-${String(lastDay).padStart(2, "0")}`;
+        const segStart = startStr > monthFirst ? startStr : monthFirst;
+        const segEnd = endStr < monthLast ? endStr : monthLast;
+        const startDayNum = Number(segStart.slice(8, 10));
+        const endDayNum = Number(segEnd.slice(8, 10));
+        const days = Math.max(1, endDayNum - startDayNum + 1);
+        const matched = existingByKey.get(key) || (options.matchByMonthNumber ? existingByMonthNumber.get(mm) : null);
+        const planned = matched && Number.isFinite(Number(matched.planned))
+          ? Math.max(0, Number(matched.planned))
+          : Math.round(dailyPlanned * days);
+        months.push({
+          key,
+          label: MONTH_SHORT_LABELS[cursorMonth - 1] || mm,
+          start: segStart,
+          end: segEnd,
+          days,
+          planned
+        });
+        cursorMonth += 1;
+        if (cursorMonth > 12) {
+          cursorMonth = 1;
+          cursorYear += 1;
+        }
+      }
+
+      return months.length ? months : defaultSafra2026Months.map((item) => ({ ...item }));
+    }
+
+    function defaultSafraPlanForYear(year = DEFAULT_SAFRA_YEAR) {
+      const cleanYear = normalizeSafraYear(year);
+      if (cleanYear === DEFAULT_SAFRA_YEAR) {
+        return {
+          year: DEFAULT_SAFRA_YEAR,
+          tcd: 12000,
+          months: defaultSafra2026Months.map((item) => ({ ...item }))
+        };
+      }
+      return {
+        year: cleanYear,
+        tcd: 12000,
+        months: buildSafraMonthsFromRange(`${cleanYear}-04-23`, `${cleanYear}-10-22`, {
+          year: cleanYear,
+          dailyPlanned: 10635
+        })
+      };
+    }
+
+    function cloneSafraPlan(source, year = activeSafraYear) {
+      const cleanYear = normalizeSafraYear(source && source.year ? source.year : year);
+      const fallback = defaultSafraPlanForYear(cleanYear);
+      const rawMonths = Array.isArray(source && source.months) ? source.months : Array.isArray(source) ? source : fallback.months;
+      const cleanMonths = rawMonths
+        .map((item) => {
+          const start = /^\d{4}-\d{2}-\d{2}$/.test(String(item && item.start || "")) ? String(item.start) : "";
+          const end = /^\d{4}-\d{2}-\d{2}$/.test(String(item && item.end || "")) ? String(item.end) : "";
+          if (!start || !end) return null;
+          const [s, e] = start <= end ? [start, end] : [end, start];
+          const monthNum = Number(s.slice(5, 7)) || 1;
+          const key = /^\d{4}-\d{2}$/.test(String(item.key || "")) ? String(item.key) : s.slice(0, 7);
+          const msDiff = Math.round((new Date(`${e}T12:00:00`) - new Date(`${s}T12:00:00`)) / 86400000);
+          const days = Math.max(1, msDiff + 1);
+          return {
+            key,
+            label: String(item.label || MONTH_SHORT_LABELS[monthNum - 1] || key.slice(5, 7)).trim(),
+            start: s,
+            end: e,
+            days,
+            planned: Math.max(0, Number(item.planned) || 0)
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.start.localeCompare(b.start));
+
+      return {
+        year: cleanYear,
+        tcd: Math.max(0, Number(source && source.tcd !== undefined ? source.tcd : fallback.tcd) || 0),
+        months: cleanMonths.length ? cleanMonths : fallback.months
+      };
+    }
+
+    function normalizeSafraRegistryEntry(item) {
+      if (!item || typeof item !== "object") return null;
+      const year = normalizeSafraYear(item.year);
+      const defaultPlan = defaultSafraPlanForYear(year);
+      const firstMonth = defaultPlan.months[0];
+      const lastMonth = defaultPlan.months[defaultPlan.months.length - 1];
+      return {
+        year,
+        status: item.status === "closed" ? "closed" : "active",
+        startDate: /^\d{4}-\d{2}-\d{2}$/.test(String(item.startDate || "")) ? String(item.startDate) : firstMonth.start,
+        endDate: /^\d{4}-\d{2}-\d{2}$/.test(String(item.endDate || "")) ? String(item.endDate) : lastMonth.end,
+        createdAt: String(item.createdAt || new Date().toISOString()),
+        closedAt: item.status === "closed" ? String(item.closedAt || item.updatedAt || new Date().toISOString()) : "",
+        updatedAt: String(item.updatedAt || item.createdAt || new Date().toISOString())
+      };
+    }
+
+    function cleanSafraRegistryList(list = []) {
+      const byYear = new Map();
+      const base2026 = normalizeSafraRegistryEntry({
+        year: DEFAULT_SAFRA_YEAR,
+        status: "active",
+        startDate: "2026-04-23",
+        endDate: "2026-10-22",
+        createdAt: "2026-04-23T00:00:00.000Z",
+        updatedAt: "2026-04-23T00:00:00.000Z"
+      });
+      byYear.set(DEFAULT_SAFRA_YEAR, base2026);
+      (list || []).forEach((item) => {
+        const clean = normalizeSafraRegistryEntry(item);
+        if (!clean) return;
+        const current = byYear.get(clean.year);
+        if (!current || String(clean.updatedAt).localeCompare(String(current.updatedAt)) >= 0) {
+          byYear.set(clean.year, clean);
+        }
+      });
+      return [...byYear.values()].sort((a, b) => b.year - a.year);
+    }
+
+    function loadSafraRegistry() {
+      try {
+        const raw = localStorage.getItem(SAFRAS_REGISTRY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return cleanSafraRegistryList(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        return cleanSafraRegistryList([]);
+      }
+    }
+
+    function persistSafraRegistry() {
+      safraRegistry = cleanSafraRegistryList(safraRegistry);
+      try {
+        localStorage.setItem(SAFRAS_REGISTRY_KEY, JSON.stringify(safraRegistry));
+      } catch {
+        // Mantém em memória caso o navegador recuse espaço.
+      }
+    }
+
+    function loadActiveSafraYear(registry = safraRegistry) {
+      try {
+        const stored = localStorage.getItem(ACTIVE_SAFRA_KEY);
+        const parsed = stored ? normalizeSafraYear(stored) : DEFAULT_SAFRA_YEAR;
+        if ((registry || []).some((item) => item.year === parsed)) return parsed;
+        return DEFAULT_SAFRA_YEAR;
+      } catch {
+        return DEFAULT_SAFRA_YEAR;
+      }
+    }
+
+    function persistActiveSafraYear(year = activeSafraYear) {
+      activeSafraYear = normalizeSafraYear(year);
+      try {
+        localStorage.setItem(ACTIVE_SAFRA_KEY, String(activeSafraYear));
+      } catch {
+        // Mantém em memória.
+      }
+    }
+
+    function loadSafraPlan(year = activeSafraYear) {
+      const cleanYear = normalizeSafraYear(year);
+      try {
+        const raw = localStorage.getItem(safraStorageKey(SAFRA_PLAN_KEY, cleanYear));
+        return raw ? cloneSafraPlan(JSON.parse(raw), cleanYear) : defaultSafraPlanForYear(cleanYear);
+      } catch {
+        return defaultSafraPlanForYear(cleanYear);
+      }
+    }
+
+    function persistSafraPlan(options = {}) {
+      const cleanYear = normalizeSafraYear(options.year ?? activeSafraYear);
+      const cleanPlan = cloneSafraPlan(options.plan || safraPlan, cleanYear);
+      if (cleanYear === activeSafraYear) {
+        safraPlan = cleanPlan;
+        safraPlanMonths = cleanPlan.months;
+      }
+      try {
+        localStorage.setItem(safraStorageKey(SAFRA_PLAN_KEY, cleanYear), JSON.stringify(cleanPlan));
+      } catch {
+        // Ignora falta de espaço.
+      }
+      const updatedAt = options.updatedAt || new Date().toISOString();
+      const persistedTs = persistLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY, cleanYear), updatedAt);
+      if (cleanYear === activeSafraYear) {
+        safraPlanLocalUpdatedAt = persistedTs;
+      }
+      const firstMonth = cleanPlan.months[0];
+      const lastMonth = cleanPlan.months[cleanPlan.months.length - 1];
+      if (firstMonth && lastMonth) {
+        const existing = safraRegistry.find((item) => item.year === cleanYear);
+        if (existing) {
+          existing.startDate = firstMonth.start;
+          existing.endDate = lastMonth.end;
+          existing.updatedAt = updatedAt;
+          persistSafraRegistry();
+        }
+      }
+      return cleanPlan;
+    }
+
+    function getCleanSafraPlan(source = safraPlan, year = activeSafraYear) {
+      return cloneSafraPlan(source, year);
+    }
+
+    let safraRegistry = loadSafraRegistry();
+    let activeSafraYear = loadActiveSafraYear(safraRegistry);
+    let safraPlan = loadSafraPlan(activeSafraYear);
+    let safraPlanMonths = safraPlan.months;
+    let safraPlanLocalUpdatedAt = "";
 
     const defaultEntries = [];
     const defaultTargets = {
@@ -3815,13 +4282,52 @@
       firebaseAppId: document.querySelector("#firebaseAppId"),
       firebaseStatusPill: document.querySelector("#firebaseStatusPill"),
       firebaseSyncStatus: document.querySelector("#firebaseSyncStatus"),
-      firebaseDiagnosticsWrap: document.querySelector("#firebaseDiagnosticsWrap")
+      firebaseDiagnosticsWrap: document.querySelector("#firebaseDiagnosticsWrap"),
+      activeSafraSelect: document.querySelector("#activeSafraSelect"),
+      headerSafraStatusPill: document.querySelector("#headerSafraStatusPill"),
+      openNewSafraBtn: document.querySelector("#openNewSafraBtn"),
+      reportsSafraBtn: document.querySelector("#reportsSafraBtn"),
+      safraPlanTitle: document.querySelector("#safraPlanTitle"),
+      safraPlanPill: document.querySelector("#safraPlanPill"),
+      safraMetricTcd: document.querySelector("#safraMetricTcd"),
+      safraMetricStart: document.querySelector("#safraMetricStart"),
+      safraMetricEnd: document.querySelector("#safraMetricEnd"),
+      safraMetricDays: document.querySelector("#safraMetricDays"),
+      safraMetricTotal: document.querySelector("#safraMetricTotal"),
+      safraPlanStartInput: document.querySelector("#safraPlanStartInput"),
+      safraPlanEndInput: document.querySelector("#safraPlanEndInput"),
+      safraPlanTcdInput: document.querySelector("#safraPlanTcdInput"),
+      applySafraPlanDatesBtn: document.querySelector("#applySafraPlanDatesBtn"),
+      saveSafraPlanBtn: document.querySelector("#saveSafraPlanBtn"),
+      safra2026ReferenceTableWrap: document.querySelector("#safra2026ReferenceTableWrap"),
+      safraManagerStatusPill: document.querySelector("#safraManagerStatusPill"),
+      safraManagerTableWrap: document.querySelector("#safraManagerTableWrap"),
+      openSafraModalFromHistoryBtn: document.querySelector("#openSafraModalFromHistoryBtn"),
+      toggleCurrentSafraStatusBtn: document.querySelector("#toggleCurrentSafraStatusBtn"),
+      safraModal: document.querySelector("#safraModal"),
+      safraModalTitle: document.querySelector("#safraModalTitle"),
+      safraModalCurrentPill: document.querySelector("#safraModalCurrentPill"),
+      newSafraYearInput: document.querySelector("#newSafraYearInput"),
+      newSafraStartInput: document.querySelector("#newSafraStartInput"),
+      newSafraEndInput: document.querySelector("#newSafraEndInput"),
+      newSafraTcdInput: document.querySelector("#newSafraTcdInput"),
+      newSafraDailyPlannedInput: document.querySelector("#newSafraDailyPlannedInput"),
+      newSafraCloseCurrentCheck: document.querySelector("#newSafraCloseCurrentCheck"),
+      newSafraCloseCurrentLabel: document.querySelector("#newSafraCloseCurrentLabel"),
+      newSafraBackupCurrentCheck: document.querySelector("#newSafraBackupCurrentCheck"),
+      newSafraBackupCurrentLabel: document.querySelector("#newSafraBackupCurrentLabel"),
+      newSafraCopyTargetsCheck: document.querySelector("#newSafraCopyTargetsCheck"),
+      newSafraCopyNeedCmCheck: document.querySelector("#newSafraCopyNeedCmCheck"),
+      newSafraCopyPlanPatternCheck: document.querySelector("#newSafraCopyPlanPatternCheck"),
+      cancelSafraModalBtn: document.querySelector("#cancelSafraModalBtn"),
+      confirmCreateSafraBtn: document.querySelector("#confirmCreateSafraBtn")
     };
 
+    safraPlanLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY));
     let records = loadRecords();
     let targets = loadTargets();
-    let recordsLocalUpdatedAt = loadLocalTimestamp(RECORDS_SYNC_KEY) || latestRowsUpdatedAt(records);
-    let targetsLocalUpdatedAt = loadLocalTimestamp(TARGETS_SYNC_KEY);
+    let recordsLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(RECORDS_SYNC_KEY)) || latestRowsUpdatedAt(records);
+    let targetsLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(TARGETS_SYNC_KEY));
     let patioRecords = loadPatioRecords();
     let patioLocalUpdatedAt = loadPatioUpdatedAt();
     let stoppageRecords = loadStoppageRecords();
@@ -3831,7 +4337,7 @@
     let machineProductionRecords = loadMachineProductionRecords();
     let machineProductionLocalUpdatedAt = loadMachineProductionUpdatedAt();
     let dailyApprovals = loadDailyApprovals();
-    let needCmLocalUpdatedAt = loadLocalTimestamp(NEED_CM_SYNC_KEY);
+    let needCmLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(NEED_CM_SYNC_KEY));
     let firebaseConfig = loadFirebaseConfig();
     let autoBackups = loadAutoBackups();
     let auditLog = loadAuditLog();
@@ -4040,7 +4546,7 @@
 
     function loadNeedCmState() {
       try {
-        const raw = localStorage.getItem(NEED_CM_STORAGE_KEY);
+        const raw = localStorage.getItem(safraStorageKey(NEED_CM_STORAGE_KEY));
         return raw ? cloneNeedCmState(JSON.parse(raw)) : cloneNeedCmState(defaultNeedCmState);
       } catch {
         return cloneNeedCmState(defaultNeedCmState);
@@ -4048,8 +4554,8 @@
     }
 
     function persistNeedCmState(options = {}) {
-      localStorage.setItem(NEED_CM_STORAGE_KEY, JSON.stringify(cloneNeedCmState(needCmState)));
-      needCmLocalUpdatedAt = persistLocalTimestamp(NEED_CM_SYNC_KEY, options.updatedAt || new Date().toISOString());
+      localStorage.setItem(safraStorageKey(NEED_CM_STORAGE_KEY), JSON.stringify(cloneNeedCmState(needCmState)));
+      needCmLocalUpdatedAt = persistLocalTimestamp(safraStorageKey(NEED_CM_SYNC_KEY), options.updatedAt || new Date().toISOString());
     }
 
     function calculateNeedCm(state = needCmState) {
@@ -4923,8 +5429,14 @@
       status.className = `sync-status${tone ? ` ${tone}` : ""}`;
     }
 
-    function firebaseRootRef() {
-      return firebaseState.db.collection("productionApps").doc("cambui");
+    function firebaseRootRef(year = activeSafraYear) {
+      const cleanYear = normalizeSafraYear(year);
+      const docId = cleanYear === DEFAULT_SAFRA_YEAR ? "cambui" : `cambui-${cleanYear}`;
+      return firebaseState.db.collection("productionApps").doc(docId);
+    }
+
+    function firebaseSafraRegistryRef() {
+      return firebaseState.db.collection("productionApps").doc("cambui-safras");
     }
 
     function loadLocalTimestamp(key) {
@@ -4953,7 +5465,7 @@
 
     function loadFirebaseWriteCache() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(FIREBASE_WRITE_CACHE_KEY) || "{}");
+        const parsed = JSON.parse(localStorage.getItem(safraStorageKey(FIREBASE_WRITE_CACHE_KEY)) || "{}");
         return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
       } catch {
         return {};
@@ -4962,7 +5474,7 @@
 
     function persistFirebaseWriteCache() {
       try {
-        localStorage.setItem(FIREBASE_WRITE_CACHE_KEY, JSON.stringify(firebaseWriteCache));
+        localStorage.setItem(safraStorageKey(FIREBASE_WRITE_CACHE_KEY), JSON.stringify(firebaseWriteCache));
       } catch {
         firebaseWriteCache = {};
       }
@@ -5114,6 +5626,7 @@
         [expected.approvals, data.remoteApprovals]
       ].filter(([expectedCount, remoteCount]) => Number(expectedCount || 0) > Number(remoteCount || 0)).length;
       const pieces = [
+        `Safra ${activeSafraYear}`,
         `Banco: ${data.connected ? "conectado" : "sem teste"}`,
         `Diário local/remoto/esperado: ${data.localRecords ?? getCleanRecords(records).length}/${data.remoteRecords ?? "-"}/${expected.records || "-"}`,
         `Pátio: ${data.localPatio ?? getCleanPatioRecords(patioRecords).length}/${data.remotePatio ?? "-"}/${expected.patio || "-"}`,
@@ -5193,15 +5706,16 @@
       const ready = await ensureFirebaseReady({ silent: options.silent, force: options.force });
       if (!ready) return false;
 
+      const targetYear = normalizeSafraYear(options.safraYear ?? activeSafraYear);
       firebaseState.syncing = true;
       firebaseState.lastError = "";
-      firebaseState.lastMessage = options.pendingMessage || "Sincronizando dados com o Firebase...";
+      firebaseState.lastMessage = options.pendingMessage || `Sincronizando Safra ${targetYear} com o Firebase...`;
       renderFirebaseStatus();
 
       try {
-        const result = await task(firebaseRootRef());
+        const result = await task(firebaseRootRef(targetYear), targetYear);
         firebaseState.lastSyncAt = new Date().toISOString();
-        firebaseState.lastMessage = options.successStatus || "Dados sincronizados com o Firebase.";
+        firebaseState.lastMessage = options.successStatus || `Dados da Safra ${targetYear} sincronizados com o Firebase.`;
         renderFirebaseStatus();
         return result === undefined ? true : result;
       } catch (error) {
@@ -5287,9 +5801,10 @@
 
     async function syncTargetsToFirebase(options = {}) {
       const now = new Date().toISOString();
-      return runFirebaseTask(async (root) => {
+      return runFirebaseTask(async (root, targetYear) => {
         await root.set({
           plant: PLANT,
+          safraYear: targetYear,
           version: APP_VERSION,
           updatedAt: now,
           targetsUpdatedAt: now,
@@ -5302,8 +5817,64 @@
           dailyApprovalCount: getCleanDailyApprovals().length,
           ...firebaseLargeArrayCleanupFields()
         }, { merge: true });
-        targetsLocalUpdatedAt = persistLocalTimestamp(TARGETS_SYNC_KEY, now);
+        targetsLocalUpdatedAt = persistLocalTimestamp(safraStorageKey(TARGETS_SYNC_KEY, targetYear), now);
       }, options);
+    }
+
+    async function syncSafraPlanToFirebase(options = {}) {
+      const now = new Date().toISOString();
+      const cleanPlan = getCleanSafraPlan();
+      return runFirebaseTask(async (root, targetYear) => {
+        await root.set({
+          plant: PLANT,
+          safraYear: targetYear,
+          version: APP_VERSION,
+          updatedAt: now,
+          safraPlanUpdatedAt: now,
+          safraPlan: cleanPlan,
+          ...firebaseLargeArrayCleanupFields()
+        }, { merge: true });
+        safraPlanLocalUpdatedAt = persistLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY, targetYear), now);
+        await firebaseSafraRegistryRef().set({
+          plant: PLANT,
+          version: APP_VERSION,
+          updatedAt: now,
+          safras: cleanSafraRegistryList(safraRegistry)
+        }, { merge: true });
+      }, options);
+    }
+
+    async function syncSafraRegistryToFirebase(options = {}) {
+      const now = new Date().toISOString();
+      return runFirebaseTask(async () => {
+        await firebaseSafraRegistryRef().set({
+          plant: PLANT,
+          version: APP_VERSION,
+          updatedAt: now,
+          safras: cleanSafraRegistryList(safraRegistry)
+        }, { merge: true });
+      }, options);
+    }
+
+    async function syncSafraRegistryFromFirebase() {
+      if (!firebaseState.db) return false;
+      try {
+        const snap = await firebaseSafraRegistryRef().get();
+        if (!snap.exists) return false;
+        const data = snap.data() || {};
+        if (!Array.isArray(data.safras) || !data.safras.length) return false;
+        const merged = cleanSafraRegistryList([...safraRegistry, ...data.safras]);
+        const changed = JSON.stringify(merged) !== JSON.stringify(safraRegistry);
+        if (changed) {
+          safraRegistry = merged;
+          persistSafraRegistry();
+          renderSafraControls();
+          renderSafraManager();
+        }
+        return changed;
+      } catch {
+        return false;
+      }
     }
 
     async function syncRecordToFirebase(record, options = {}) {
@@ -5387,13 +5958,16 @@
       const now = new Date().toISOString();
       machineProductionRecords = cleanMachineProductionRecords;
 
-      return runFirebaseTask(async (root) => {
+      return runFirebaseTask(async (root, targetYear) => {
         await root.set({
           plant: PLANT,
+          safraYear: targetYear,
           version: APP_VERSION,
           updatedAt: now,
           targetsUpdatedAt: now,
           recordsUpdatedAt: now,
+          safraPlanUpdatedAt: now,
+          safraPlan: getCleanSafraPlan(),
           targets: getCleanTargets(),
           recordCount: cleanRecords.length,
           patioUpdatedAt: now,
@@ -5410,6 +5984,13 @@
           dailyApprovalCount: cleanDailyApprovals.length,
           lastRecordDate: lastRecord ? lastRecord.date : "",
           ...firebaseLargeArrayCleanupFields()
+        }, { merge: true });
+
+        await firebaseSafraRegistryRef().set({
+          plant: PLANT,
+          version: APP_VERSION,
+          updatedAt: now,
+          safras: cleanSafraRegistryList(safraRegistry)
         }, { merge: true });
 
         const recordsRef = root.collection("records");
@@ -5566,6 +6147,7 @@
 
     function firebaseLocalDownloadMeta() {
       return {
+        safraPlanUpdatedAt: safraPlanLocalUpdatedAt,
         targetsUpdatedAt: targetsLocalUpdatedAt,
         recordsUpdatedAt: recordsLocalUpdatedAt || latestRowsUpdatedAt(records),
         patioUpdatedAt: patioLocalUpdatedAt,
@@ -5587,8 +6169,10 @@
     }
 
     async function downloadAllDataFromFirebase(options = {}) {
+      const targetYear = normalizeSafraYear(options.safraYear ?? activeSafraYear);
       const downloaded = await runFirebaseTask(async (root) => {
         const startedAt = performance.now();
+        await syncSafraRegistryFromFirebase();
         const metaSnapshot = await root.get();
         const meta = metaSnapshot.exists ? metaSnapshot.data() || {} : {};
         const localMeta = firebaseLocalDownloadMeta();
@@ -5601,6 +6185,7 @@
         const readNeedCm = force || firebaseRemoteTimestamp(meta, "needCmUpdatedAt").localeCompare(String(localMeta.needCmUpdatedAt || "")) > 0;
         const readApprovals = firebaseShouldDownloadModule(meta, localMeta, "dailyApprovalsUpdatedAt", "dailyApprovalCount", getCleanDailyApprovals(dailyApprovals).length, force);
         const readTargets = force || firebaseRemoteTimestamp(meta, "targetsUpdatedAt").localeCompare(String(localMeta.targetsUpdatedAt || "")) > 0;
+        const readSafraPlan = force || firebaseRemoteTimestamp(meta, "safraPlanUpdatedAt").localeCompare(String(localMeta.safraPlanUpdatedAt || "")) > 0;
 
         const [recordRows, patioRows, stoppageRows, reductionRows, machineProductionRows, approvalRows] = await Promise.all([
           readRecords ? readFirebaseRecords(root) : Promise.resolve([]),
@@ -5613,6 +6198,7 @@
 
         return {
           meta,
+          readSafraPlan,
           readTargets,
           readRecords,
           readPatio,
@@ -5629,14 +6215,19 @@
           dailyApprovals: approvalRows,
           elapsedMs: Math.round(performance.now() - startedAt)
         };
-      }, options);
+      }, { ...options, safraYear: targetYear });
 
       if (!downloaded || typeof downloaded !== "object") {
         return false;
       }
 
+      if (targetYear !== activeSafraYear) {
+        return false;
+      }
+
       const hasChangedRemoteModule = Boolean(
-        downloaded.readTargets
+        downloaded.readSafraPlan
+        || downloaded.readTargets
         || downloaded.readRecords
         || downloaded.readPatio
         || downloaded.readStoppage
@@ -5667,6 +6258,7 @@
         return false;
       }
 
+      const remoteSafraPlan = downloaded.readSafraPlan && downloaded.meta && downloaded.meta.safraPlan ? cloneSafraPlan(downloaded.meta.safraPlan, activeSafraYear) : null;
       const remoteTargets = downloaded.readTargets && downloaded.meta && downloaded.meta.targets ? cloneTargets(downloaded.meta.targets) : null;
       const remoteRecords = consolidateRecords(downloaded.records || []);
       const remotePatioRows = Array.isArray(downloaded.patioRecords) && downloaded.patioRecords.length
@@ -5721,9 +6313,17 @@
       const remoteNeedCmState = downloaded.readNeedCm && downloaded.meta && downloaded.meta.needCmState ? cloneNeedCmState(downloaded.meta.needCmState) : null;
       const remoteNeedCmUpdatedAt = String((downloaded.meta && (downloaded.meta.needCmUpdatedAt || downloaded.meta.updatedAt)) || "");
 
-      if (!remoteTargets && !remoteRecords.length && !hasRemotePatioPayload && !hasRemoteStoppagePayload && !hasRemoteReductionPayload && !hasRemoteMachineProductionPayload && !remoteNeedCmState && !hasRemoteApprovalsPayload) {
-        if (!options.silent) showToast("Nenhum dado encontrado no Firebase.");
+      if (!remoteSafraPlan && !remoteTargets && !remoteRecords.length && !hasRemotePatioPayload && !hasRemoteStoppagePayload && !hasRemoteReductionPayload && !hasRemoteMachineProductionPayload && !remoteNeedCmState && !hasRemoteApprovalsPayload) {
+        if (!options.silent) showToast(`Nenhum dado encontrado no Firebase para a Safra ${activeSafraYear}.`);
         return false;
+      }
+
+      if (remoteSafraPlan) {
+        safraPlan = remoteSafraPlan;
+        safraPlanMonths = safraPlan.months;
+        persistSafraPlan({ updatedAt: firebaseRemoteTimestamp(downloaded.meta, "safraPlanUpdatedAt") || new Date().toISOString() });
+        renderSafraControls();
+        renderSafraManager();
       }
 
       if (remoteTargets) {
@@ -5816,7 +6416,7 @@
 
     function loadTargets() {
       try {
-        const raw = localStorage.getItem(TARGETS_KEY);
+        const raw = localStorage.getItem(safraStorageKey(TARGETS_KEY));
         return cloneTargets(raw ? JSON.parse(raw) : defaultTargets);
       } catch {
         return cloneTargets(defaultTargets);
@@ -5824,8 +6424,8 @@
     }
 
     function persistTargets(options = {}) {
-      localStorage.setItem(TARGETS_KEY, JSON.stringify(getCleanTargets()));
-      targetsLocalUpdatedAt = persistLocalTimestamp(TARGETS_SYNC_KEY, options.updatedAt || new Date().toISOString());
+      localStorage.setItem(safraStorageKey(TARGETS_KEY), JSON.stringify(getCleanTargets()));
+      targetsLocalUpdatedAt = persistLocalTimestamp(safraStorageKey(TARGETS_SYNC_KEY), options.updatedAt || new Date().toISOString());
     }
 
     function getCleanRecords(source = records) {
@@ -5835,6 +6435,9 @@
     function currentDataPayload(exportedAt = new Date().toISOString(), options = {}) {
       const payload = {
         plant: PLANT,
+        safraYear: activeSafraYear,
+        safraPlan: getCleanSafraPlan(),
+        safraPlanUpdatedAt: safraPlanLocalUpdatedAt,
         version: APP_VERSION,
         exportedAt,
         targets: getCleanTargets(),
@@ -5872,6 +6475,12 @@
     function applyDataPayload(payload, options = {}) {
       const mergeRecords = options.mergeRecords !== false;
       const normalized = normalizePayloadRecords(payload);
+
+      if (!Array.isArray(payload) && payload.safraPlan) {
+        safraPlan = cloneSafraPlan(payload.safraPlan, activeSafraYear);
+        safraPlanMonths = safraPlan.months;
+        persistSafraPlan({ updatedAt: payload.safraPlanUpdatedAt || payload.exportedAt || new Date().toISOString() });
+      }
 
       if (!Array.isArray(payload) && payload.targets) {
         targets = cloneTargets(payload.targets);
@@ -5985,7 +6594,7 @@
     }
 
     function loadAutoBackups() {
-      return loadStoredList(AUTO_BACKUPS_KEY)
+      return loadStoredList(safraStorageKey(AUTO_BACKUPS_KEY))
         .map(compactAutoBackupItem)
         .filter((item) => item && item.id && item.createdAt && item.payload)
         .slice(0, MAX_AUTO_BACKUPS);
@@ -5999,7 +6608,7 @@
 
       while (backupsToSave.length) {
         try {
-          localStorage.setItem(AUTO_BACKUPS_KEY, JSON.stringify(backupsToSave));
+          localStorage.setItem(safraStorageKey(AUTO_BACKUPS_KEY), JSON.stringify(backupsToSave));
           autoBackups = backupsToSave;
           return true;
         } catch (error) {
@@ -6012,7 +6621,7 @@
       }
 
       try {
-        localStorage.removeItem(AUTO_BACKUPS_KEY);
+        localStorage.removeItem(safraStorageKey(AUTO_BACKUPS_KEY));
       } catch {
         // Ignora falha ao limpar backups antigos.
       }
@@ -6022,23 +6631,23 @@
     }
 
     function loadAuditLog() {
-      return loadStoredList(AUDIT_LOG_KEY)
+      return loadStoredList(safraStorageKey(AUDIT_LOG_KEY))
         .filter((item) => item && item.id && item.message && item.createdAt)
         .slice(0, MAX_AUDIT_LOG);
     }
 
     function persistAuditLog() {
-      localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(auditLog.slice(0, MAX_AUDIT_LOG)));
+      localStorage.setItem(safraStorageKey(AUDIT_LOG_KEY), JSON.stringify(auditLog.slice(0, MAX_AUDIT_LOG)));
     }
 
     function loadPendingSyncQueue() {
-      return loadStoredList(PENDING_SYNC_KEY)
+      return loadStoredList(safraStorageKey(PENDING_SYNC_KEY))
         .filter((item) => item && item.id && item.type && item.createdAt)
         .slice(0, MAX_PENDING_SYNCS);
     }
 
     function persistPendingSyncQueue() {
-      localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(pendingSyncQueue.slice(0, MAX_PENDING_SYNCS)));
+      localStorage.setItem(safraStorageKey(PENDING_SYNC_KEY), JSON.stringify(pendingSyncQueue.slice(0, MAX_PENDING_SYNCS)));
     }
 
     function getCleanDailyApprovals(source = dailyApprovals) {
@@ -6065,12 +6674,12 @@
     }
 
     function loadDailyApprovals() {
-      return getCleanDailyApprovals(loadStoredList(DAILY_APPROVALS_KEY));
+      return getCleanDailyApprovals(loadStoredList(safraStorageKey(DAILY_APPROVALS_KEY)));
     }
 
     function persistDailyApprovals() {
       dailyApprovals = getCleanDailyApprovals(dailyApprovals);
-      localStorage.setItem(DAILY_APPROVALS_KEY, JSON.stringify(dailyApprovals));
+      localStorage.setItem(safraStorageKey(DAILY_APPROVALS_KEY), JSON.stringify(dailyApprovals));
     }
 
     function approvalForDate(date) {
@@ -6148,15 +6757,17 @@
       const projectedMonth = elapsedDays ? (monthSummary.total / elapsedDays) * totalMonthDays : 0;
       const monthTarget = plannedTargetForRange(monthRange.start, monthRange.end);
       const cleanRecords = getCleanRecords(records);
-      const allStart = cleanRecords[0]?.date || safraPlanMonths[0].start;
+      const safraStart = safraPlanMonths[0]?.start || `${activeSafraYear}-04-23`;
+      const safraEnd = safraPlanMonths[safraPlanMonths.length - 1]?.end || `${activeSafraYear}-10-22`;
+      const allStart = cleanRecords[0]?.date || safraStart;
       const allEnd = cleanDate;
       const allRecords = recordsForRange(allStart, allEnd);
       const allSummary = summarizeRows(rowsFromRecords(allRecords), {
         targetDays: targetInfoForRange(allStart, allEnd).targetDays,
         targetTotal: plannedTargetForRange(allStart, allEnd)
       });
-      const elapsedSafraDays = daysBetweenInclusive(safraPlanMonths[0].start, cleanDate);
-      const totalSafraDays = daysBetweenInclusive(safraPlanMonths[0].start, safraPlanMonths[safraPlanMonths.length - 1].end);
+      const elapsedSafraDays = cleanDate >= safraStart ? daysBetweenInclusive(safraStart, cleanDate) : 0;
+      const totalSafraDays = daysBetweenInclusive(safraStart, safraEnd);
       const projectedSafra = elapsedSafraDays ? (allSummary.total / elapsedSafraDays) * totalSafraDays : 0;
       const safraTarget = safraPlanMonths.reduce((sum, item) => sum + item.planned, 0);
       return {
@@ -6266,10 +6877,13 @@
     }
 
     function safraDailyPendingRows(endDate = todayInputValue()) {
-      const safraStart = safraPlanMonths[0]?.start || "2026-04-23";
+      const safraStart = safraPlanMonths[0]?.start || `${activeSafraYear}-04-23`;
+      const safraEnd = safraPlanMonths[safraPlanMonths.length - 1]?.end || `${activeSafraYear}-10-22`;
       const today = todayInputValue();
       const cleanEnd = normalizeRecordDate(endDate) || today;
-      const cappedEnd = cleanEnd > today ? today : cleanEnd;
+      const maxEnd = today > safraEnd && activeSafraYear < Number(today.slice(0, 4)) ? safraEnd : today;
+      const cappedEnd = cleanEnd > maxEnd ? maxEnd : cleanEnd;
+      if (cappedEnd < safraStart) return [];
       return datesInRangeList(safraStart, cappedEnd).map((date) => {
         const data = dayInconsistencies(date);
         const issues = data.issues.filter((item) => item.tone !== "good");
@@ -6321,8 +6935,8 @@
         machineProductionRecords: getCleanMachineProductionRecords(machineProductionRecords).filter((record) => record.date === cleanDate),
         dailyApprovals: getCleanDailyApprovals(dailyApprovals).filter((item) => item.date === cleanDate)
       };
-      downloadFile(`backup-fechamento-cambui-${cleanDate}.json`, JSON.stringify(payload, null, 2), "application/json");
-      addAuditEntry("backup", `Backup em arquivo gerado para ${formatDate(cleanDate)}.`);
+      downloadFile(`backup-fechamento-cambui-safra-${activeSafraYear}-${cleanDate}.json`, JSON.stringify(payload, null, 2), "application/json");
+      addAuditEntry("backup", `Backup em arquivo gerado para ${formatDate(cleanDate)} (Safra ${activeSafraYear}).`);
     }
 
     function addAuditEntry(type, message) {
@@ -6366,6 +6980,8 @@
       if (type === "machine-production-sync") return "Produção das máquinas aguardando sincronização";
       if (type === "need-cm-sync") return "Necessidade CM aguardando sincronização";
       if (type === "daily-approvals-sync") return "Fechamentos diários aguardando sincronização";
+      if (type === "safra-plan-sync") return `Planejamento da Safra ${activeSafraYear} aguardando sincronização`;
+      if (type === "safra-registry-sync") return "Lista de safras aguardando sincronização";
       if (type === "upload-all") return "Base completa aguardando sincronização";
       return "Sincronização pendente";
     }
@@ -6518,6 +7134,24 @@
           pendingMessage: "Enviando pendencia dos fechamentos diários...",
           successStatus: "Pendencia dos fechamentos diários sincronizada.",
           errorStatus: "Nao foi possivel sincronizar os fechamentos diários pendentes."
+        });
+      }
+
+      if (item.type === "safra-plan-sync") {
+        return syncSafraPlanToFirebase({
+          silent: true,
+          pendingMessage: "Enviando pendencia do planejamento da safra...",
+          successStatus: "Planejamento da safra sincronizado.",
+          errorStatus: "Nao foi possivel sincronizar o planejamento da safra."
+        });
+      }
+
+      if (item.type === "safra-registry-sync") {
+        return syncSafraRegistryToFirebase({
+          silent: true,
+          pendingMessage: "Enviando lista de safras...",
+          successStatus: "Lista de safras sincronizada.",
+          errorStatus: "Nao foi possivel sincronizar a lista de safras."
         });
       }
 
@@ -6858,12 +7492,14 @@
     }
 
     function loadRecords() {
-      const current = readStoredRecords(STORAGE_KEY);
+      const current = readStoredRecords(safraStorageKey(STORAGE_KEY));
       if (current.length) return current;
 
-      for (const key of PREVIOUS_KEYS) {
-        const previous = readStoredRecords(key);
-        if (previous.length) return previous;
+      if (activeSafraYear === DEFAULT_SAFRA_YEAR) {
+        for (const key of PREVIOUS_KEYS) {
+          const previous = readStoredRecords(key);
+          if (previous.length) return previous;
+        }
       }
 
       return [];
@@ -6884,8 +7520,8 @@
 
     function persistRecords(options = {}) {
       records = getCleanRecords(records);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      recordsLocalUpdatedAt = persistLocalTimestamp(RECORDS_SYNC_KEY, options.updatedAt || latestRowsUpdatedAt(records) || new Date().toISOString());
+      localStorage.setItem(safraStorageKey(STORAGE_KEY), JSON.stringify(records));
+      recordsLocalUpdatedAt = persistLocalTimestamp(safraStorageKey(RECORDS_SYNC_KEY), options.updatedAt || latestRowsUpdatedAt(records) || new Date().toISOString());
     }
 
     function summarizeRows(rows, options = {}) {
@@ -7420,7 +8056,7 @@
 
     function loadPatioRecords() {
       try {
-        const raw = localStorage.getItem(PATIO_STORAGE_KEY);
+        const raw = localStorage.getItem(safraStorageKey(PATIO_STORAGE_KEY));
         return getCleanPatioRecords(raw ? JSON.parse(raw) : []);
       } catch {
         return [];
@@ -7429,7 +8065,7 @@
 
     function loadPatioUpdatedAt() {
       try {
-        return String(localStorage.getItem(PATIO_SYNC_KEY) || "");
+        return String(localStorage.getItem(safraStorageKey(PATIO_SYNC_KEY)) || "");
       } catch {
         return "";
       }
@@ -7438,7 +8074,7 @@
     function persistPatioUpdatedAt(value = new Date().toISOString()) {
       patioLocalUpdatedAt = value;
       try {
-        localStorage.setItem(PATIO_SYNC_KEY, value);
+        localStorage.setItem(safraStorageKey(PATIO_SYNC_KEY), value);
       } catch {
         // Mantém a data em memória mesmo se o navegador estiver sem espaço.
       }
@@ -7449,13 +8085,13 @@
       patioRecords = getCleanPatioRecords(patioRecords);
       const serialized = JSON.stringify(patioRecords);
       try {
-        localStorage.setItem(PATIO_STORAGE_KEY, serialized);
+        localStorage.setItem(safraStorageKey(PATIO_STORAGE_KEY), serialized);
       } catch (error) {
         if (!isQuotaExceededError(error)) throw error;
         autoBackups = [];
         try {
-          localStorage.removeItem(AUTO_BACKUPS_KEY);
-          localStorage.setItem(PATIO_STORAGE_KEY, serialized);
+          localStorage.removeItem(safraStorageKey(AUTO_BACKUPS_KEY));
+          localStorage.setItem(safraStorageKey(PATIO_STORAGE_KEY), serialized);
           renderAutoBackups();
         } catch {
           if (!options.silent) {
@@ -7507,7 +8143,7 @@
 
     function loadStoppageRecords() {
       try {
-        const raw = localStorage.getItem(STOPPAGE_STORAGE_KEY);
+        const raw = localStorage.getItem(safraStorageKey(STOPPAGE_STORAGE_KEY));
         return getCleanStoppageRecords(raw ? JSON.parse(raw) : []);
       } catch {
         return [];
@@ -7516,7 +8152,7 @@
 
     function loadStoppageUpdatedAt() {
       try {
-        return String(localStorage.getItem(STOPPAGE_SYNC_KEY) || "");
+        return String(localStorage.getItem(safraStorageKey(STOPPAGE_SYNC_KEY)) || "");
       } catch {
         return "";
       }
@@ -7525,7 +8161,7 @@
     function persistStoppageUpdatedAt(value = new Date().toISOString()) {
       stoppageLocalUpdatedAt = value;
       try {
-        localStorage.setItem(STOPPAGE_SYNC_KEY, value);
+        localStorage.setItem(safraStorageKey(STOPPAGE_SYNC_KEY), value);
       } catch {
         // Mantém a data em memória mesmo se o navegador estiver sem espaço.
       }
@@ -7534,7 +8170,7 @@
 
     function persistStoppageRecords(options = {}) {
       stoppageRecords = getCleanStoppageRecords(stoppageRecords);
-      localStorage.setItem(STOPPAGE_STORAGE_KEY, JSON.stringify(stoppageRecords));
+      localStorage.setItem(safraStorageKey(STOPPAGE_STORAGE_KEY), JSON.stringify(stoppageRecords));
       persistStoppageUpdatedAt(options.updatedAt || new Date().toISOString());
     }
 
@@ -7706,7 +8342,7 @@
 
     function loadReductionRecords() {
       try {
-        const raw = localStorage.getItem(REDUCTION_STORAGE_KEY);
+        const raw = localStorage.getItem(safraStorageKey(REDUCTION_STORAGE_KEY));
         return getCleanReductionRecords(raw ? JSON.parse(raw) : []);
       } catch {
         return [];
@@ -7715,7 +8351,7 @@
 
     function loadReductionUpdatedAt() {
       try {
-        return String(localStorage.getItem(REDUCTION_SYNC_KEY) || "");
+        return String(localStorage.getItem(safraStorageKey(REDUCTION_SYNC_KEY)) || "");
       } catch {
         return "";
       }
@@ -7724,7 +8360,7 @@
     function persistReductionUpdatedAt(value = new Date().toISOString()) {
       reductionLocalUpdatedAt = value;
       try {
-        localStorage.setItem(REDUCTION_SYNC_KEY, value);
+        localStorage.setItem(safraStorageKey(REDUCTION_SYNC_KEY), value);
       } catch {
         // Mantém a data em memória mesmo se o navegador estiver sem espaço.
       }
@@ -7733,7 +8369,7 @@
 
     function persistReductionRecords(options = {}) {
       reductionRecords = getCleanReductionRecords(reductionRecords);
-      localStorage.setItem(REDUCTION_STORAGE_KEY, JSON.stringify(reductionRecords));
+      localStorage.setItem(safraStorageKey(REDUCTION_STORAGE_KEY), JSON.stringify(reductionRecords));
       persistReductionUpdatedAt(options.updatedAt || new Date().toISOString());
     }
 
@@ -8367,7 +9003,7 @@
 
     function loadMachineProductionRecords() {
       try {
-        const raw = localStorage.getItem(MACHINE_PRODUCTION_STORAGE_KEY);
+        const raw = localStorage.getItem(safraStorageKey(MACHINE_PRODUCTION_STORAGE_KEY));
         return getCleanMachineProductionRecords(raw ? JSON.parse(raw) : []);
       } catch {
         return [];
@@ -8376,7 +9012,7 @@
 
     function loadMachineProductionUpdatedAt() {
       try {
-        return String(localStorage.getItem(MACHINE_PRODUCTION_SYNC_KEY) || "");
+        return String(localStorage.getItem(safraStorageKey(MACHINE_PRODUCTION_SYNC_KEY)) || "");
       } catch {
         return "";
       }
@@ -8385,7 +9021,7 @@
     function persistMachineProductionUpdatedAt(value = new Date().toISOString()) {
       machineProductionLocalUpdatedAt = value;
       try {
-        localStorage.setItem(MACHINE_PRODUCTION_SYNC_KEY, value);
+        localStorage.setItem(safraStorageKey(MACHINE_PRODUCTION_SYNC_KEY), value);
       } catch {
         // Mantém a data em memória mesmo se o navegador estiver sem espaço.
       }
@@ -8394,7 +9030,7 @@
 
     function persistMachineProductionRecords(options = {}) {
       machineProductionRecords = getCleanMachineProductionRecords(machineProductionRecords);
-      localStorage.setItem(MACHINE_PRODUCTION_STORAGE_KEY, JSON.stringify(machineProductionRecords));
+      localStorage.setItem(safraStorageKey(MACHINE_PRODUCTION_STORAGE_KEY), JSON.stringify(machineProductionRecords));
       persistMachineProductionUpdatedAt(options.updatedAt || new Date().toISOString());
     }
 
@@ -10657,6 +11293,28 @@
       ).size;
       const totalDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0);
       const totalDifference = totalReal - totalPlanned;
+      const firstMonth = safraPlanMonths[0];
+      const lastMonth = safraPlanMonths[safraPlanMonths.length - 1];
+
+      if (els.safraPlanTitle) els.safraPlanTitle.textContent = `Planejamento Safra ${activeSafraYear}`;
+      if (els.safraPlanPill) els.safraPlanPill.textContent = `Cambuí · Safra ${activeSafraYear}`;
+      if (els.safraMetricTcd) els.safraMetricTcd.textContent = formatNumber(safraPlan.tcd || 0);
+      if (els.safraMetricStart) els.safraMetricStart.textContent = firstMonth ? formatDate(firstMonth.start) : "-";
+      if (els.safraMetricEnd) els.safraMetricEnd.textContent = lastMonth ? formatDate(lastMonth.end) : "-";
+      if (els.safraMetricDays) els.safraMetricDays.textContent = formatNumber(totalDays);
+      if (els.safraMetricTotal) els.safraMetricTotal.textContent = formatNumber(totalPlanned);
+      if (els.safraPlanStartInput && firstMonth && document.activeElement !== els.safraPlanStartInput) {
+        els.safraPlanStartInput.value = firstMonth.start;
+      }
+      if (els.safraPlanEndInput && lastMonth && document.activeElement !== els.safraPlanEndInput) {
+        els.safraPlanEndInput.value = lastMonth.end;
+      }
+      if (els.safraPlanTcdInput && document.activeElement !== els.safraPlanTcdInput) {
+        els.safraPlanTcdInput.value = String(safraPlan.tcd || 0);
+      }
+      if (els.safra2026ReferenceTableWrap) {
+        els.safra2026ReferenceTableWrap.hidden = activeSafraYear !== DEFAULT_SAFRA_YEAR;
+      }
 
       const diffClass = (value) => value >= 0 ? "good" : "alert";
       const percentClass = (value) => value >= 100 ? "good" : value > 0 ? "" : "alert";
@@ -10666,8 +11324,9 @@
           <thead>
             <tr>
               <th>Mês</th>
+              <th>Período</th>
               <th>Dias safra</th>
-              <th>Previsto moagem</th>
+              <th>Previsto moagem (editável)</th>
               <th>Real do mês</th>
               <th>Diferença</th>
               <th>% Realizado</th>
@@ -10678,9 +11337,20 @@
           <tbody>
             ${items.map((item) => `
               <tr>
-                <td>${escapeHtml(item.label)}</td>
+                <td><strong>${escapeHtml(item.label)}</strong></td>
+                <td>${formatDate(item.start)} a ${formatDate(item.end)}</td>
                 <td>${item.days}</td>
-                <td>${formatNumber(item.planned)}</td>
+                <td>
+                  <input
+                    class="safra-month-input"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="${item.planned}"
+                    data-safra-month-planned="${escapeHtml(item.key)}"
+                    aria-label="Previsto moagem ${escapeHtml(item.label)}"
+                  >
+                </td>
                 <td>${formatNumber(item.real)}</td>
                 <td><span class="status-pill ${diffClass(item.difference)}">${formatNumber(item.difference)}</span></td>
                 <td><span class="status-pill ${percentClass(item.percent)}">${formatPercent(item.percent)}</span></td>
@@ -10690,8 +11360,9 @@
             `).join("")}
             <tr>
               <td><strong>Total safra</strong></td>
+              <td>${firstMonth && lastMonth ? `${formatDate(firstMonth.start)} a ${formatDate(lastMonth.end)}` : "-"}</td>
               <td>${totalDays}</td>
-              <td>${formatNumber(totalPlanned)}</td>
+              <td><strong>${formatNumber(totalPlanned)}</strong></td>
               <td>${formatNumber(totalReal)}</td>
               <td><span class="status-pill ${diffClass(totalDifference)}">${formatNumber(totalDifference)}</span></td>
               <td><span class="status-pill ${percentClass(progressFor(totalReal, totalPlanned))}">${formatPercent(progressFor(totalReal, totalPlanned))}</span></td>
@@ -12413,13 +13084,17 @@
       const approvedRows = rows.filter((row) => row.approved);
       const criticalRows = rows.filter((row) => row.critical > 0);
       const newestRows = [...rows].reverse();
+      const safraStart = safraPlanMonths[0]?.start || `${activeSafraYear}-04-23`;
+      const safraStartLabel = formatDate(safraStart);
       if (els.conferenceSafraStatusPill) {
-        els.conferenceSafraStatusPill.textContent = `${pendingRows.length} pend. / ${rows.length} dias`;
+        els.conferenceSafraStatusPill.textContent = rows.length
+          ? `${pendingRows.length} pend. / ${rows.length} dias`
+          : `Desde ${safraStartLabel}`;
         els.conferenceSafraStatusPill.className = `status-pill ${criticalRows.length ? "alert" : pendingRows.length ? "" : "good"}`;
       }
 
       if (!rows.length) {
-        els.conferenceSafraPendingWrap.innerHTML = '<div class="empty-state">A safra iniciou em 23/04/2026. Selecione uma data igual ou posterior para conferir.</div>';
+        els.conferenceSafraPendingWrap.innerHTML = `<div class="empty-state">A Safra ${activeSafraYear} inicia em ${safraStartLabel}. Selecione uma data igual ou posterior para conferir.</div>`;
         return;
       }
 
@@ -12428,7 +13103,7 @@
           <div class="summary-card">
             <small>Período conferido</small>
             <strong>${formatDate(rows[0].date)} a ${formatDate(rows[rows.length - 1].date)}</strong>
-            <span>Início oficial da safra: 23/04/2026</span>
+            <span>Início oficial da Safra ${activeSafraYear}: ${safraStartLabel}</span>
           </div>
           <div class="summary-card">
             <small>Dias completos</small>
@@ -16259,6 +16934,7 @@
     }
 
     function renderHistory() {
+      renderSafraManager();
       const query = (els.historySearch.value || "").trim().toLowerCase();
       const sorted = [...records].sort((a, b) => b.date.localeCompare(a.date));
       const filtered = sorted.filter((record) => {
@@ -16272,10 +16948,10 @@
         return haystack.includes(query);
       });
 
-      els.historyCount.textContent = `${filtered.length} lançamento${filtered.length === 1 ? "" : "s"} salvo${filtered.length === 1 ? "" : "s"}.`;
+      els.historyCount.textContent = `${filtered.length} lançamento${filtered.length === 1 ? "" : "s"} salvo${filtered.length === 1 ? "" : "s"} na Safra ${activeSafraYear}.`;
 
       if (!filtered.length) {
-        els.historyWrap.innerHTML = '<div class="empty-state">Nenhum lançamento encontrado para a Usina Cambuí.</div>';
+        els.historyWrap.innerHTML = `<div class="empty-state">Nenhum lançamento encontrado para a Usina Cambuí na Safra ${activeSafraYear}.</div>`;
         return;
       }
 
@@ -16475,15 +17151,15 @@
         ].map(csvCell).join(";");
       }));
 
-      downloadFile(`producao-cambui-${todayInputValue()}.csv`, [header.join(";"), ...lines].join("\n"), "text/csv;charset=utf-8");
-      showToast("CSV de produção exportado.");
+      downloadFile(`producao-cambui-safra-${activeSafraYear}-${todayInputValue()}.csv`, [header.join(";"), ...lines].join("\n"), "text/csv;charset=utf-8");
+      showToast(`CSV de produção (Safra ${activeSafraYear}) exportado.`);
     }
 
     function exportJson() {
       const payload = currentDataPayload();
-      downloadFile(`producao-cambui-${todayInputValue()}.json`, JSON.stringify(payload, null, 2), "application/json");
-      addAuditEntry("backup", "Backup JSON exportado manualmente.");
-      showToast("Backup JSON exportado.");
+      downloadFile(`producao-cambui-safra-${activeSafraYear}-${todayInputValue()}.json`, JSON.stringify(payload, null, 2), "application/json");
+      addAuditEntry("backup", `Backup JSON da Safra ${activeSafraYear} exportado manualmente.`);
+      showToast(`Backup JSON da Safra ${activeSafraYear} exportado.`);
     }
 
     function exportManagementReportCsv() {
@@ -17668,7 +18344,7 @@
         <html lang="pt-BR">
         <head>
           <meta charset="utf-8">
-          <title>Relatório Gerencial Cambuí ${escapeHtml(rangeLabel)}</title>
+          <title>Relatório Gerencial Cambuí · Safra ${activeSafraYear} · ${escapeHtml(rangeLabel)}</title>
           <style>
             @page { size: A4 landscape; margin: 10mm; }
             * { box-sizing: border-box; }
@@ -18151,12 +18827,25 @@
       if (!file) return;
 
       try {
-        createAutoBackup("Antes de importar backup JSON", { skipAudit: true });
         const text = await file.text();
         const payload = JSON.parse(text);
+        const payloadYear = payload && !Array.isArray(payload) && payload.safraYear
+          ? normalizeSafraYear(payload.safraYear)
+          : null;
+        if (payloadYear && payloadYear !== activeSafraYear) {
+          const confirmed = window.confirm(
+            `Este backup pertence à Safra ${payloadYear}, mas você está na Safra ${activeSafraYear}.\n\n`
+            + `Clique em Cancelar para trocar para a Safra ${payloadYear} antes de importar, ou em OK para importar na Safra ${activeSafraYear} mesmo assim.`
+          );
+          if (!confirmed) {
+            showToast(`Importação cancelada. Selecione a Safra ${payloadYear} no topo para restaurar lá.`);
+            return;
+          }
+        }
+        createAutoBackup("Antes de importar backup JSON", { skipAudit: true });
         applyDataPayload(payload, { mergeRecords: true });
         createAutoBackup("Backup JSON importado", { skipAudit: true });
-        addAuditEntry("importacao", "Backup JSON importado localmente.");
+        addAuditEntry("importacao", `Backup JSON importado localmente na Safra ${activeSafraYear}.`);
 
         const syncState = await syncOrQueue("upload-all", { source: "import-json" }, () => uploadAllDataToFirebase({
           silent: true,
@@ -19371,7 +20060,577 @@
       });
     });
 
+    function activeSafraEntry() {
+      return safraRegistry.find((item) => item.year === activeSafraYear)
+        || safraRegistry[0]
+        || normalizeSafraRegistryEntry({ year: DEFAULT_SAFRA_YEAR, status: "active" });
+    }
+
+    function defaultDateForActiveSafra() {
+      const today = todayInputValue();
+      if (today.startsWith(`${activeSafraYear}-`)) return today;
+      const latest = latestRecord();
+      if (latest && latest.date) return latest.date;
+      return safraPlanMonths[0]?.start || `${activeSafraYear}-04-23`;
+    }
+
+    function localRecordCountForSafra(year) {
+      const cleanYear = normalizeSafraYear(year);
+      if (cleanYear === activeSafraYear) return getCleanRecords(records).length;
+      const stored = readStoredRecords(safraStorageKey(STORAGE_KEY, cleanYear));
+      if (stored.length) return stored.length;
+      if (cleanYear === DEFAULT_SAFRA_YEAR) {
+        for (const key of PREVIOUS_KEYS) {
+          const prev = readStoredRecords(key);
+          if (prev.length) return prev.length;
+        }
+      }
+      return 0;
+    }
+
+    function buildPayloadForSafraYear(year) {
+      const cleanYear = normalizeSafraYear(year);
+      if (cleanYear === activeSafraYear) return currentDataPayload();
+      const loadJson = (baseKey, fallback) => {
+        try {
+          const raw = localStorage.getItem(safraStorageKey(baseKey, cleanYear));
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      };
+      const yearPlan = loadSafraPlan(cleanYear);
+      const yearRecords = readStoredRecords(safraStorageKey(STORAGE_KEY, cleanYear));
+      return {
+        plant: PLANT,
+        safraYear: cleanYear,
+        safraPlan: yearPlan,
+        safraPlanUpdatedAt: loadLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY, cleanYear)),
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        targets: cloneTargets(loadJson(TARGETS_KEY, defaultTargets)),
+        records: yearRecords,
+        patioUpdatedAt: loadLocalTimestamp(safraStorageKey(PATIO_SYNC_KEY, cleanYear)),
+        patioRecords: getCleanPatioRecords(loadJson(PATIO_STORAGE_KEY, [])),
+        stoppageUpdatedAt: loadLocalTimestamp(safraStorageKey(STOPPAGE_SYNC_KEY, cleanYear)),
+        stoppageRecords: getCleanStoppageRecords(loadJson(STOPPAGE_STORAGE_KEY, [])),
+        reductionUpdatedAt: loadLocalTimestamp(safraStorageKey(REDUCTION_SYNC_KEY, cleanYear)),
+        reductionRecords: getCleanReductionRecords(loadJson(REDUCTION_STORAGE_KEY, [])),
+        machineProductionUpdatedAt: loadLocalTimestamp(safraStorageKey(MACHINE_PRODUCTION_SYNC_KEY, cleanYear)),
+        machineProductionRecords: getCleanMachineProductionRecords(loadJson(MACHINE_PRODUCTION_STORAGE_KEY, [])),
+        needCmUpdatedAt: loadLocalTimestamp(safraStorageKey(NEED_CM_SYNC_KEY, cleanYear)),
+        needCmState: cloneNeedCmState(loadJson(NEED_CM_STORAGE_KEY, defaultNeedCmState)),
+        dailyApprovals: getCleanDailyApprovals(loadJson(DAILY_APPROVALS_KEY, []))
+      };
+    }
+
+    function exportSafraBackupFile(year = activeSafraYear) {
+      const cleanYear = normalizeSafraYear(year);
+      const payload = buildPayloadForSafraYear(cleanYear);
+      downloadFile(
+        `producao-cambui-safra-${cleanYear}-${todayInputValue()}.json`,
+        JSON.stringify(payload, null, 2),
+        "application/json"
+      );
+      addAuditEntry("backup", `Backup JSON completo da Safra ${cleanYear} exportado.`);
+    }
+
+    function renderSafraControls() {
+      safraRegistry = cleanSafraRegistryList(safraRegistry);
+      const current = activeSafraEntry();
+      const isClosed = current && current.status === "closed";
+
+      if (els.activeSafraSelect) {
+        els.activeSafraSelect.innerHTML = safraRegistry.map((item) => {
+          const suffix = item.status === "closed" ? " (Finalizada)" : "";
+          return `<option value="${item.year}"${item.year === activeSafraYear ? " selected" : ""}>Safra ${item.year}${suffix}</option>`;
+        }).join("");
+        els.activeSafraSelect.value = String(activeSafraYear);
+      }
+
+      if (els.headerSafraStatusPill) {
+        els.headerSafraStatusPill.textContent = isClosed ? "Finalizada" : "Ativa";
+        els.headerSafraStatusPill.className = `status-pill ${isClosed ? "" : "good"}`;
+      }
+
+      if (els.reportsSafraBtn) {
+        els.reportsSafraBtn.textContent = `Safra ${activeSafraYear}`;
+      }
+
+      if (els.safraManagerStatusPill) {
+        els.safraManagerStatusPill.textContent = `Safra ativa: ${activeSafraYear}${isClosed ? " · Finalizada" : ""}`;
+        els.safraManagerStatusPill.className = `status-pill ${isClosed ? "" : "good"}`;
+      }
+
+      if (els.toggleCurrentSafraStatusBtn) {
+        els.toggleCurrentSafraStatusBtn.textContent = isClosed
+          ? `Reabrir Safra ${activeSafraYear}`
+          : `Finalizar Safra ${activeSafraYear}`;
+      }
+
+      document.title = `Produção Diária - Usina Cambuí (Safra ${activeSafraYear})`;
+    }
+
+    function renderSafraManager() {
+      if (!els.safraManagerTableWrap) return;
+      safraRegistry = cleanSafraRegistryList(safraRegistry);
+
+      els.safraManagerTableWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Safra</th>
+              <th>Período planejado</th>
+              <th>Status</th>
+              <th>Dias lançados (local)</th>
+              <th>Base Firebase</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${safraRegistry.map((item) => {
+              const isCurrent = item.year === activeSafraYear;
+              const isClosed = item.status === "closed";
+              const count = localRecordCountForSafra(item.year);
+              const firebaseDocId = item.year === DEFAULT_SAFRA_YEAR ? "productionApps/cambui" : `productionApps/cambui-${item.year}`;
+              return `
+                <tr>
+                  <td><strong>Safra ${item.year}</strong>${isCurrent ? ' <span class="status-pill good">Em uso</span>' : ""}</td>
+                  <td>${formatDate(item.startDate)} a ${formatDate(item.endDate)}</td>
+                  <td><span class="status-pill ${isClosed ? "" : "good"}">${isClosed ? "Finalizada" : "Em andamento"}</span></td>
+                  <td>${count} dia${count === 1 ? "" : "s"}</td>
+                  <td><code>${escapeHtml(firebaseDocId)}</code></td>
+                  <td>
+                    <div class="row-buttons">
+                      ${isCurrent ? "" : `<button class="btn-link" type="button" data-safra-action="switch" data-year="${item.year}">Abrir safra</button>`}
+                      <button class="btn-link" type="button" data-safra-action="toggle-status" data-year="${item.year}">${isClosed ? "Reabrir" : "Finalizar"}</button>
+                      <button class="btn-link" type="button" data-safra-action="backup" data-year="${item.year}">Backup JSON</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateNewSafraModalYearLabels() {
+      const nextYear = normalizeSafraYear(els.newSafraYearInput?.value || activeSafraYear + 1);
+      if (els.confirmCreateSafraBtn) {
+        els.confirmCreateSafraBtn.textContent = `Criar e abrir Safra ${nextYear}`;
+      }
+      if (els.newSafraCloseCurrentLabel) {
+        els.newSafraCloseCurrentLabel.innerHTML = `Marcar a Safra ${activeSafraYear} como <strong>Finalizada</strong> (os dados continuam salvos para consulta e relatórios)`;
+      }
+      if (els.newSafraBackupCurrentLabel) {
+        els.newSafraBackupCurrentLabel.textContent = `Baixar arquivo de backup JSON da Safra ${activeSafraYear} antes de criar a nova safra`;
+      }
+      if (els.safraModalCurrentPill) {
+        els.safraModalCurrentPill.textContent = `Safra atual: ${activeSafraYear}`;
+      }
+    }
+
+    function openNewSafraModal() {
+      if (!els.safraModal) return;
+      const highestYear = safraRegistry.reduce((max, item) => Math.max(max, item.year), DEFAULT_SAFRA_YEAR);
+      const suggestedYear = highestYear + 1;
+      const currentFirst = safraPlanMonths[0]?.start || `${activeSafraYear}-04-23`;
+      const currentLast = safraPlanMonths[safraPlanMonths.length - 1]?.end || `${activeSafraYear}-10-22`;
+      const startSuffix = currentFirst.slice(4) || "-04-23";
+      const endSuffix = currentLast.slice(4) || "-10-22";
+
+      els.newSafraYearInput.value = String(suggestedYear);
+      els.newSafraStartInput.value = `${suggestedYear}${startSuffix}`;
+      els.newSafraEndInput.value = `${suggestedYear}${endSuffix}`;
+      els.newSafraTcdInput.value = String(safraPlan.tcd || 12000);
+      const currentTotalDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0) || 183;
+      const currentTotalPlanned = safraPlanMonths.reduce((sum, item) => sum + item.planned, 0) || 1946206;
+      els.newSafraDailyPlannedInput.value = String(Math.round(currentTotalPlanned / currentTotalDays));
+      els.newSafraCloseCurrentCheck.checked = true;
+      els.newSafraBackupCurrentCheck.checked = true;
+      els.newSafraCopyTargetsCheck.checked = true;
+      els.newSafraCopyNeedCmCheck.checked = true;
+      els.newSafraCopyPlanPatternCheck.checked = false;
+      updateNewSafraModalYearLabels();
+
+      if (typeof els.safraModal.showModal === "function") {
+        els.safraModal.showModal();
+      } else {
+        els.safraModal.setAttribute("open", "");
+      }
+    }
+
+    function closeNewSafraModal() {
+      if (!els.safraModal) return;
+      if (typeof els.safraModal.close === "function") {
+        els.safraModal.close();
+      } else {
+        els.safraModal.removeAttribute("open");
+      }
+    }
+
+    function resetDateRangesForActiveSafra() {
+      const baseDate = defaultDateForActiveSafra();
+      const dashRecord = recordForDate(baseDate) || latestRecord();
+      const dashDate = dashRecord ? dashRecord.date : baseDate;
+      const reportRange = monthRangeFor(baseDate);
+      const reportEnd = baseDate > reportRange.end ? reportRange.end : baseDate;
+      const patioRec = latestPatioRecord();
+      const patioDate = patioRec ? patioRec.date : baseDate;
+      const patioRange = monthRangeFor(patioDate);
+
+      setDashboardRange(dashDate, dashDate);
+      setManagementRange(reportRange.start, reportEnd);
+      setPatioRange(patioRange.start, patioDate);
+      setStoppageRange(reportRange.start, reportEnd);
+      setReductionRange(reportRange.start, reportEnd);
+      setMachineProductionRange(reportRange.start, reportEnd);
+      setMachineProductionEntryDate(baseDate);
+      resetPatioEntryForm({ date: patioDate });
+      resetStoppageForm(baseDate);
+      resetReductionForm(baseDate);
+      resetMachineProductionForm(baseDate);
+      els.entryDate.value = baseDate;
+      els.conferenceDate.value = baseDate;
+      els.fieldModeDate.value = baseDate;
+    }
+
+    async function switchActiveSafra(nextYear, options = {}) {
+      const targetYear = normalizeSafraYear(nextYear);
+      if (!safraRegistry.some((item) => item.year === targetYear)) {
+        safraRegistry = cleanSafraRegistryList([
+          ...safraRegistry,
+          normalizeSafraRegistryEntry({ year: targetYear, status: "active" })
+        ]);
+        persistSafraRegistry();
+      }
+
+      persistActiveSafraYear(targetYear);
+      safraPlan = loadSafraPlan(activeSafraYear);
+      safraPlanMonths = safraPlan.months;
+      safraPlanLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY));
+
+      records = loadRecords();
+      targets = loadTargets();
+      recordsLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(RECORDS_SYNC_KEY)) || latestRowsUpdatedAt(records);
+      targetsLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(TARGETS_SYNC_KEY));
+      patioRecords = loadPatioRecords();
+      patioLocalUpdatedAt = loadPatioUpdatedAt();
+      stoppageRecords = loadStoppageRecords();
+      stoppageLocalUpdatedAt = loadStoppageUpdatedAt();
+      reductionRecords = loadReductionRecords();
+      reductionLocalUpdatedAt = loadReductionUpdatedAt();
+      machineProductionRecords = loadMachineProductionRecords();
+      machineProductionLocalUpdatedAt = loadMachineProductionUpdatedAt();
+      dailyApprovals = loadDailyApprovals();
+      needCmState = loadNeedCmState();
+      needCmLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(NEED_CM_SYNC_KEY));
+      autoBackups = loadAutoBackups();
+      auditLog = loadAuditLog();
+      pendingSyncQueue = loadPendingSyncQueue();
+      firebaseWriteCache = loadFirebaseWriteCache();
+
+      activeFront = null;
+      selectedPatioFront = "";
+      selectedPatioTruck = "";
+      patioImportWarnings = [];
+      patioSeparatedImportSession = null;
+      pendingMachineImportContext = null;
+      pendingMachineImportPreview = null;
+      entries = cloneEntries(defaultEntries);
+
+      renderSafraControls();
+      renderSafraManager();
+      renderOptions();
+      renderPendingSyncQueue();
+      renderAutoBackups();
+      renderAuditLog();
+      renderFirebaseStatus(`Safra ${activeSafraYear} carregada.`);
+      renderFirebaseDiagnostics({ connected: Boolean(firebaseState.db) });
+      resetDateRangesForActiveSafra();
+      renderTargets();
+      refreshEntryFromSelectedDate({ clearWhenMissing: true, silent: true });
+      renderDashboard();
+      renderManagementReports();
+      renderPatio();
+      renderStoppages();
+      renderReductions();
+      renderMachineProductions();
+      renderNeedCm();
+      renderConference();
+      renderFieldMode();
+      renderHistory();
+
+      if (!options.silent) {
+        showToast(`Safra ${activeSafraYear} aberta. Os dados das outras safras continuam salvos.`);
+      }
+
+      if (!options.skipFirebasePull && hasFirebaseConfig() && isOnline()) {
+        const loaded = await downloadAllDataFromFirebase({
+          silent: true,
+          safraYear: activeSafraYear,
+          pendingMessage: `Verificando dados da Safra ${activeSafraYear} no Firebase...`,
+          successStatus: `Dados da Safra ${activeSafraYear} conferidos no Firebase.`
+        });
+        if (loaded && !options.silent) {
+          showToast(`Dados da Safra ${activeSafraYear} sincronizados do Firebase.`);
+        }
+        if (pendingSyncQueue.length) {
+          await flushPendingSyncQueue({ silent: true });
+        }
+      }
+    }
+
+    async function toggleSafraStatus(year = activeSafraYear) {
+      const targetYear = normalizeSafraYear(year);
+      const entry = safraRegistry.find((item) => item.year === targetYear);
+      if (!entry) return;
+      const now = new Date().toISOString();
+      const nextStatus = entry.status === "closed" ? "active" : "closed";
+      entry.status = nextStatus;
+      entry.closedAt = nextStatus === "closed" ? now : "";
+      entry.updatedAt = now;
+      persistSafraRegistry();
+      renderSafraControls();
+      renderSafraManager();
+      addAuditEntry("safra", `Safra ${targetYear} marcada como ${nextStatus === "closed" ? "Finalizada" : "Em andamento"}.`);
+
+      await syncOrQueue("safra-registry-sync", { year: targetYear, status: nextStatus }, () => syncSafraRegistryToFirebase({
+        silent: true,
+        pendingMessage: `Atualizando status da Safra ${targetYear} no Firebase...`,
+        successStatus: `Status da Safra ${targetYear} salvo no Firebase.`
+      }));
+
+      showToast(nextStatus === "closed"
+        ? `Safra ${targetYear} marcada como Finalizada. Todos os dados continuam salvos.`
+        : `Safra ${targetYear} reaberta como Em andamento.`);
+    }
+
+    async function createAndSwitchSafra() {
+      const nextYearRaw = Math.trunc(Number(els.newSafraYearInput?.value));
+      if (!Number.isFinite(nextYearRaw) || nextYearRaw < 2020 || nextYearRaw > 2100) {
+        showToast("Informe um ano válido para a nova safra (ex.: 2027).");
+        return;
+      }
+
+      if (safraRegistry.some((item) => item.year === nextYearRaw)) {
+        const shouldOpen = window.confirm(`A Safra ${nextYearRaw} já existe no sistema. Deseja abrir a Safra ${nextYearRaw} agora sem apagar nada?`);
+        if (shouldOpen) {
+          closeNewSafraModal();
+          await switchActiveSafra(nextYearRaw);
+        }
+        return;
+      }
+
+      const previousYear = activeSafraYear;
+      const startDate = normalizeRecordDate(els.newSafraStartInput?.value) || `${nextYearRaw}-04-23`;
+      const endDate = normalizeRecordDate(els.newSafraEndInput?.value) || `${nextYearRaw}-10-22`;
+      const [cleanStart, cleanEnd] = startDate <= endDate ? [startDate, endDate] : [endDate, startDate];
+      const tcd = Math.max(0, parseNumber(els.newSafraTcdInput?.value) || 12000);
+      const dailyPlanned = Math.max(0, parseNumber(els.newSafraDailyPlannedInput?.value) || 10635);
+      const closeCurrent = Boolean(els.newSafraCloseCurrentCheck?.checked);
+      const backupCurrent = Boolean(els.newSafraBackupCurrentCheck?.checked);
+      const copyTargets = Boolean(els.newSafraCopyTargetsCheck?.checked);
+      const copyNeedCm = Boolean(els.newSafraCopyNeedCmCheck?.checked);
+      const copyPlanPattern = Boolean(els.newSafraCopyPlanPatternCheck?.checked);
+      const now = new Date().toISOString();
+
+      createAutoBackup(`Fechamento / transição da Safra ${previousYear} para ${nextYearRaw}`, { skipAudit: true });
+      if (backupCurrent) {
+        exportSafraBackupFile(previousYear);
+      }
+
+      if (closeCurrent) {
+        const prevEntry = safraRegistry.find((item) => item.year === previousYear);
+        if (prevEntry) {
+          prevEntry.status = "closed";
+          prevEntry.closedAt = now;
+          prevEntry.updatedAt = now;
+        }
+      }
+
+      const copiedTargets = copyTargets ? getCleanTargets() : cloneTargets(defaultTargets);
+      const copiedNeedCm = copyNeedCm ? cloneNeedCmState(needCmState) : cloneNeedCmState(defaultNeedCmState);
+      const newMonths = buildSafraMonthsFromRange(cleanStart, cleanEnd, {
+        year: nextYearRaw,
+        dailyPlanned,
+        existingMonths: copyPlanPattern ? safraPlanMonths : [],
+        matchByMonthNumber: copyPlanPattern
+      });
+      const newPlan = cloneSafraPlan({ year: nextYearRaw, tcd, months: newMonths }, nextYearRaw);
+
+      safraRegistry = cleanSafraRegistryList([
+        ...safraRegistry,
+        normalizeSafraRegistryEntry({
+          year: nextYearRaw,
+          status: "active",
+          startDate: newPlan.months[0]?.start || cleanStart,
+          endDate: newPlan.months[newPlan.months.length - 1]?.end || cleanEnd,
+          createdAt: now,
+          updatedAt: now
+        })
+      ]);
+      persistSafraRegistry();
+
+      try {
+        localStorage.setItem(safraStorageKey(SAFRA_PLAN_KEY, nextYearRaw), JSON.stringify(newPlan));
+        persistLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY, nextYearRaw), now);
+        localStorage.setItem(safraStorageKey(TARGETS_KEY, nextYearRaw), JSON.stringify(copiedTargets));
+        persistLocalTimestamp(safraStorageKey(TARGETS_SYNC_KEY, nextYearRaw), now);
+        localStorage.setItem(safraStorageKey(NEED_CM_STORAGE_KEY, nextYearRaw), JSON.stringify(copiedNeedCm));
+        persistLocalTimestamp(safraStorageKey(NEED_CM_SYNC_KEY, nextYearRaw), now);
+        localStorage.setItem(safraStorageKey(STORAGE_KEY, nextYearRaw), JSON.stringify([]));
+        localStorage.setItem(safraStorageKey(PATIO_STORAGE_KEY, nextYearRaw), JSON.stringify([]));
+        localStorage.setItem(safraStorageKey(STOPPAGE_STORAGE_KEY, nextYearRaw), JSON.stringify([]));
+        localStorage.setItem(safraStorageKey(REDUCTION_STORAGE_KEY, nextYearRaw), JSON.stringify([]));
+        localStorage.setItem(safraStorageKey(MACHINE_PRODUCTION_STORAGE_KEY, nextYearRaw), JSON.stringify([]));
+        localStorage.setItem(safraStorageKey(DAILY_APPROVALS_KEY, nextYearRaw), JSON.stringify([]));
+      } catch {
+        // Segue em memória mesmo se o navegador limitar espaço.
+      }
+
+      closeNewSafraModal();
+      await switchActiveSafra(nextYearRaw, { silent: true, skipFirebasePull: true });
+      addAuditEntry("safra", `Safra ${nextYearRaw} criada com base limpa. Dados da Safra ${previousYear} preservados.`);
+
+      const syncState = await syncOrQueue("upload-all", { source: "create-safra", year: nextYearRaw }, () => uploadAllDataToFirebase({
+        silent: true,
+        safraYear: nextYearRaw,
+        pendingMessage: `Criando base da Safra ${nextYearRaw} no Firebase...`,
+        successStatus: `Safra ${nextYearRaw} criada localmente e no Firebase.`,
+        errorStatus: `Safra ${nextYearRaw} criada localmente, mas a sincronização com o Firebase ficou pendente.`
+      }));
+
+      if (syncState === "synced") {
+        showToast(`Safra ${nextYearRaw} criada e pronta! Dados da Safra ${previousYear} foram preservados.`);
+      } else if (syncState === "queued-offline" || syncState === "queued-error") {
+        showToast(`Safra ${nextYearRaw} criada localmente! Sincronização com o Firebase ficou na fila.`);
+      } else {
+        showToast(`Safra ${nextYearRaw} criada! Dados da Safra ${previousYear} continuam salvos no seletor.`);
+      }
+    }
+
+    function applySafraPlanDates() {
+      const startDate = normalizeRecordDate(els.safraPlanStartInput?.value);
+      const endDate = normalizeRecordDate(els.safraPlanEndInput?.value);
+      if (!startDate || !endDate) {
+        showToast("Informe as datas de início e término da safra.");
+        return;
+      }
+      const tcd = Math.max(0, parseNumber(els.safraPlanTcdInput?.value));
+      const existingDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0) || 183;
+      const existingPlanned = safraPlanMonths.reduce((sum, item) => sum + item.planned, 0);
+      const dailyPlanned = existingPlanned > 0 ? Math.round(existingPlanned / existingDays) : 10635;
+      const updatedMonths = buildSafraMonthsFromRange(startDate, endDate, {
+        year: activeSafraYear,
+        dailyPlanned,
+        existingMonths: safraPlanMonths
+      });
+      safraPlan = cloneSafraPlan({ year: activeSafraYear, tcd, months: updatedMonths }, activeSafraYear);
+      safraPlanMonths = safraPlan.months;
+      renderSafraRealMonth();
+      showToast("Meses do planejamento atualizados. Clique em Salvar planejamento para gravar.");
+    }
+
+    async function saveSafraPlan() {
+      const tcd = Math.max(0, parseNumber(els.safraPlanTcdInput?.value));
+      const monthInputs = els.safraRealMonthWrap
+        ? [...els.safraRealMonthWrap.querySelectorAll("input[data-safra-month-planned]")]
+        : [];
+      const updatedMonths = safraPlanMonths.map((month) => {
+        const input = monthInputs.find((el) => el.dataset.safraMonthPlanned === month.key);
+        const planned = input ? Math.max(0, parseNumber(input.value)) : month.planned;
+        return { ...month, planned };
+      });
+      safraPlan = cloneSafraPlan({ year: activeSafraYear, tcd, months: updatedMonths }, activeSafraYear);
+      safraPlanMonths = safraPlan.months;
+      persistSafraPlan();
+      renderSafraControls();
+      renderSafraManager();
+      renderSafraRealMonth();
+      renderDashboard();
+      renderManagementReports();
+      renderConference();
+      addAuditEntry("safra", `Planejamento da Safra ${activeSafraYear} salvo.`);
+
+      const syncState = await syncOrQueue("safra-plan-sync", { year: activeSafraYear }, () => syncSafraPlanToFirebase({
+        silent: true,
+        pendingMessage: `Salvando planejamento da Safra ${activeSafraYear} no Firebase...`,
+        successStatus: `Planejamento da Safra ${activeSafraYear} salvo no Firebase.`,
+        errorStatus: "Planejamento salvo localmente, mas a sincronização com o Firebase falhou."
+      }));
+
+      showToast(syncState === "synced"
+        ? `Planejamento da Safra ${activeSafraYear} salvo localmente e no Firebase.`
+        : `Planejamento da Safra ${activeSafraYear} salvo localmente.`);
+    }
+
+    if (els.activeSafraSelect) {
+      els.activeSafraSelect.addEventListener("change", () => {
+        switchActiveSafra(els.activeSafraSelect.value);
+      });
+    }
+
+    if (els.openNewSafraBtn) {
+      els.openNewSafraBtn.addEventListener("click", openNewSafraModal);
+    }
+
+    if (els.openSafraModalFromHistoryBtn) {
+      els.openSafraModalFromHistoryBtn.addEventListener("click", openNewSafraModal);
+    }
+
+    if (els.toggleCurrentSafraStatusBtn) {
+      els.toggleCurrentSafraStatusBtn.addEventListener("click", () => toggleSafraStatus(activeSafraYear));
+    }
+
+    if (els.cancelSafraModalBtn) {
+      els.cancelSafraModalBtn.addEventListener("click", closeNewSafraModal);
+    }
+
+    if (els.confirmCreateSafraBtn) {
+      els.confirmCreateSafraBtn.addEventListener("click", createAndSwitchSafra);
+    }
+
+    if (els.newSafraYearInput) {
+      els.newSafraYearInput.addEventListener("input", () => {
+        const yearVal = Math.trunc(Number(els.newSafraYearInput.value));
+        if (yearVal >= 2020 && yearVal <= 2100) {
+          const startSuffix = (els.newSafraStartInput.value || `${yearVal}-04-23`).slice(4) || "-04-23";
+          const endSuffix = (els.newSafraEndInput.value || `${yearVal}-10-22`).slice(4) || "-10-22";
+          els.newSafraStartInput.value = `${yearVal}${startSuffix}`;
+          els.newSafraEndInput.value = `${yearVal}${endSuffix}`;
+        }
+        updateNewSafraModalYearLabels();
+      });
+    }
+
+    if (els.safraManagerTableWrap) {
+      els.safraManagerTableWrap.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-safra-action]");
+        if (!button) return;
+        const year = Number(button.dataset.year);
+        const action = button.dataset.safraAction;
+        if (action === "switch") switchActiveSafra(year);
+        if (action === "toggle-status") toggleSafraStatus(year);
+        if (action === "backup") {
+          exportSafraBackupFile(year);
+          showToast(`Backup JSON da Safra ${year} exportado.`);
+        }
+      });
+    }
+
+    if (els.applySafraPlanDatesBtn) {
+      els.applySafraPlanDatesBtn.addEventListener("click", applySafraPlanDates);
+    }
+
+    if (els.saveSafraPlanBtn) {
+      els.saveSafraPlanBtn.addEventListener("click", saveSafraPlan);
+    }
+
     applyTheme(currentTheme);
+    renderSafraControls();
+    renderSafraManager();
     renderFirebaseConfigForm();
     renderFirebaseStatus();
     renderOptions();
@@ -19379,27 +20638,7 @@
     persistAutoBackups({ silent: true });
     renderAutoBackups();
     renderAuditLog();
-    const initialDate = todayInputValue();
-    const initialDashboardRecord = recordForDate(initialDate) || latestRecord();
-    const initialDashboardDate = initialDashboardRecord ? initialDashboardRecord.date : initialDate;
-    const initialReportRange = monthRangeFor(initialDate);
-    const initialPatioRecord = latestPatioRecord();
-    const initialPatioDate = initialPatioRecord ? initialPatioRecord.date : initialDate;
-    const initialPatioRange = monthRangeFor(initialPatioDate);
-    setDashboardRange(initialDashboardDate, initialDashboardDate);
-    setManagementRange(initialReportRange.start, initialDate);
-    setPatioRange(initialPatioRange.start, initialPatioDate);
-    setStoppageRange(initialReportRange.start, initialDate);
-    setReductionRange(initialReportRange.start, initialDate);
-    setMachineProductionRange(initialReportRange.start, initialDate);
-    setMachineProductionEntryDate(initialDate);
-    resetPatioEntryForm({ date: initialPatioDate });
-    resetStoppageForm(initialDate);
-    resetReductionForm(initialDate);
-    resetMachineProductionForm(initialDate);
-    els.entryDate.value = initialDate;
-    els.conferenceDate.value = initialDate;
-    els.fieldModeDate.value = initialDate;
+    resetDateRangesForActiveSafra();
     renderTargets();
     refreshEntryFromSelectedDate({ clearWhenMissing: true, silent: true });
     renderDashboard();
