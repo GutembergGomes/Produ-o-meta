@@ -279,6 +279,35 @@
       font-weight: 700;
     }
 
+    .front-manage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .front-manage-bar input {
+      flex: 1 1 180px;
+      min-height: 36px;
+      padding: 6px 10px;
+    }
+
+    .front-manage-bar button {
+      min-height: 36px;
+      padding: 0 12px;
+      white-space: nowrap;
+    }
+
+    .front-name-input {
+      min-width: 130px;
+      min-height: 34px;
+      padding: 5px 8px;
+      font-weight: 700;
+    }
+
     .plant-lock {
       display: grid;
       gap: 3px;
@@ -3307,14 +3336,20 @@
       <section class="dashboard-grid">
         <section class="panel">
           <div class="panel-head">
-            <h2>Metas das frentes próprias</h2>
+            <h2>Metas e frentes próprias</h2>
+            <span class="status-pill" id="ownFrontsSafraPill">Editável por safra</span>
+          </div>
+          <div class="front-manage-bar">
+            <input id="newOwnFrontInput" type="text" placeholder="Nova frente própria (ex.: 4004 ou Frente 4004)" aria-label="Nova frente própria">
+            <button class="btn-secondary" id="addOwnFrontBtn" type="button">+ Adicionar frente</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Frente</th>
+                  <th>Frente (editável)</th>
                   <th>Meta diária da frente</th>
+                  <th>Ação</th>
                 </tr>
               </thead>
               <tbody id="ownHarvesterTargetsBody"></tbody>
@@ -3324,14 +3359,20 @@
 
         <section class="panel">
           <div class="panel-head">
-            <h2>Metas das frentes terceiras</h2>
+            <h2>Metas e frentes terceiras</h2>
+            <span class="status-pill" id="thirdFrontsSafraPill">Editável por safra</span>
+          </div>
+          <div class="front-manage-bar">
+            <input id="newThirdFrontInput" type="text" placeholder="Nova frente terceira (ex.: 4010 ou Frente 4010)" aria-label="Nova frente terceira">
+            <button class="btn-secondary" id="addThirdFrontBtn" type="button">+ Adicionar frente</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Frente</th>
+                  <th>Frente (editável)</th>
                   <th>Meta diária</th>
+                  <th>Ação</th>
                 </tr>
               </thead>
               <tbody id="thirdFrontTargetsBody"></tbody>
@@ -3462,6 +3503,49 @@
               <tr><td>Produção total álcool</td><td>m3</td><td>2.383</td><td>16.455</td><td>17.775</td><td>22.821</td><td>22.436</td><td>24.526</td><td>15.040</td><td>121.435</td></tr>
               <tr><td>Produção Energia</td><td>MWH</td><td>0</td><td>2.773</td><td>3.671</td><td>4.213</td><td>4.007</td><td>3.833</td><td>2.888</td><td>21.386</td></tr>
               <tr><td>Recuperado Total Corrigido (RTC)</td><td>%</td><td>89,90</td><td>91,25</td><td>93,85</td><td>94,20</td><td>93,15</td><td>93,76</td><td>92,50</td><td>93,50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" id="safra2027ReferenceTableWrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Parâmetros (Safra 2027)</th>
+                <th>Unid.</th>
+                <th>Abr 16</th>
+                <th>Mai 31</th>
+                <th>Jun 30</th>
+                <th>Jul 31</th>
+                <th>Ago 31</th>
+                <th>Set 30</th>
+                <th>Out 17</th>
+                <th>Total 186</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Moagem</td><td>t</td><td>127.424</td><td>340.665</td><td>320.580</td><td>356.190</td><td>348.204</td><td>310.248</td><td>137.850</td><td>1.941.161</td></tr>
+              <tr><td>Moagem efetiva/dia</td><td>t</td><td>12.000</td><td>12.000</td><td>12.000</td><td>12.000</td><td>12.000</td><td>12.000</td><td>12.000</td><td>12.000</td></tr>
+              <tr><td>Moagem efetiva/hora</td><td>t</td><td>500</td><td>500</td><td>500</td><td>500</td><td>500</td><td>500</td><td>500</td><td>500</td></tr>
+              <tr><td>Moagem/dia</td><td>t</td><td>7.964</td><td>10.989</td><td>10.686</td><td>11.490</td><td>11.232</td><td>10.342</td><td>8.109</td><td>10.436</td></tr>
+              <tr><td>Horas safra</td><td>h</td><td>384</td><td>744</td><td>720</td><td>744</td><td>744</td><td>720</td><td>408</td><td>4.464</td></tr>
+              <tr><td>Horas efetivas safra ind.</td><td>h</td><td>359</td><td>711</td><td>688</td><td>724</td><td>722</td><td>698</td><td>392</td><td>4.292</td></tr>
+              <tr><td>Horas efetivas safra</td><td>h</td><td>254,85</td><td>681,33</td><td>641,16</td><td>712,38</td><td>696,41</td><td>620,50</td><td>275,70</td><td>3.882</td></tr>
+              <tr><td>Horas parada agrícola</td><td>h</td><td>5,8</td><td>11,2</td><td>10,4</td><td>11,2</td><td>14,9</td><td>14,0</td><td>8,2</td><td>76</td></tr>
+              <tr><td>Horas parada por chuva</td><td>h</td><td>98,4</td><td>18,0</td><td>36,0</td><td>0,0</td><td>10,4</td><td>63,9</td><td>107,8</td><td>335</td></tr>
+              <tr><td>Horas parada indústria</td><td>h</td><td>25,0</td><td>33,5</td><td>32,4</td><td>20,5</td><td>22,3</td><td>21,6</td><td>16,3</td><td>172</td></tr>
+              <tr><td>ATR</td><td>kg/t</td><td>96,17</td><td>106,87</td><td>119,97</td><td>132,07</td><td>143,06</td><td>149,27</td><td>142,42</td><td>128,75</td></tr>
+              <tr><td>Aprov. Tempo Industrial</td><td>%</td><td>93,50</td><td>95,50</td><td>95,50</td><td>97,25</td><td>97,00</td><td>97,00</td><td>96,00</td><td>96,16</td></tr>
+              <tr><td>Aprov. Tempo Chuvas</td><td>%</td><td>74,37</td><td>97,58</td><td>95,00</td><td>100,00</td><td>98,60</td><td>91,12</td><td>73,57</td><td>92,50</td></tr>
+              <tr><td>Aprov. Tempo Agrícola</td><td>%</td><td>98,50</td><td>98,50</td><td>98,55</td><td>98,50</td><td>98,00</td><td>98,06</td><td>98,00</td><td>98,31</td></tr>
+              <tr><td>Aprov. Tempo Global</td><td>%</td><td>66,37</td><td>91,58</td><td>89,05</td><td>95,75</td><td>93,60</td><td>86,18</td><td>67,57</td><td>86,80</td></tr>
+              <tr><td>Mix açúcar</td><td>%</td><td>94,86</td><td>52,00</td><td>68,00</td><td>68,00</td><td>65,00</td><td>65,00</td><td>55,00</td><td>56,66</td></tr>
+              <tr><td>Mix álcool</td><td>%</td><td>5,14</td><td>48,00</td><td>32,00</td><td>32,00</td><td>35,00</td><td>35,00</td><td>45,00</td><td>43,34</td></tr>
+              <tr><td>Produção açúcar</td><td>sc</td><td>8.886</td><td>251.156</td><td>353.819</td><td>444.041</td><td>457.010</td><td>415.205</td><td>151.342</td><td>2.081.459</td></tr>
+              <tr><td>Produção Álcool Hidratado</td><td>m3/mês</td><td>5.806</td><td>11.803</td><td>7.479</td><td>9.631</td><td>13.545</td><td>17.533</td><td>9.184</td><td>74.981</td></tr>
+              <tr><td>Produção Álcool anidro</td><td>m3/mês</td><td>0</td><td>2.486</td><td>7.178</td><td>6.693</td><td>4.567</td><td>0</td><td>0</td><td>20.924</td></tr>
+              <tr><td>Produção total álcool</td><td>m3</td><td>5.806</td><td>14.290</td><td>14.657</td><td>16.323</td><td>18.112</td><td>17.533</td><td>9.184</td><td>95.905</td></tr>
+              <tr><td>Produção Energia</td><td>MWH</td><td>0</td><td>2.968</td><td>3.456</td><td>4.183</td><td>4.077</td><td>3.370</td><td>2.203</td><td>20.257</td></tr>
+              <tr><td>Recuperado Total Corrigido (RTC)</td><td>%</td><td>90,10</td><td>91,90</td><td>92,50</td><td>94,00</td><td>93,50</td><td>93,00</td><td>92,00</td><td>93,00</td></tr>
             </tbody>
           </table>
         </div>
@@ -3605,6 +3689,16 @@
           <input id="newSafraDailyPlannedInput" type="number" min="0" step="any" value="10635">
         </div>
       </div>
+      <div class="manual-grid" style="margin-top: 10px; grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div class="field">
+          <label for="newSafraOwnFrontsInput">Frentes próprias (separadas por vírgula)</label>
+          <input id="newSafraOwnFrontsInput" type="text" placeholder="Ex.: Frente 4001, Frente 4002, Frente 4003">
+        </div>
+        <div class="field">
+          <label for="newSafraThirdFrontsInput">Frentes terceiras (separadas por vírgula)</label>
+          <input id="newSafraThirdFrontsInput" type="text" placeholder="Ex.: Frente 4007, Frente 4009">
+        </div>
+      </div>
       <div class="safra-options-list">
         <label class="safra-check-item">
           <input id="newSafraCloseCurrentCheck" type="checkbox" checked>
@@ -3700,12 +3794,14 @@
       trucks: ["Caminhão Próprio", "Caminhão Terceiro"]
     };
     const MACHINE_PRODUCTION_TOLERANCE = 0.01;
-    const ownHarvestFronts = ["Frente 4001", "Frente 4002", "Frente 4003"];
-    const thirdHarvestFronts = ["Frente 4007", "Frente 4009"];
-    const frontOptions = [...ownHarvestFronts, ...thirdHarvestFronts];
+    const DEFAULT_OWN_HARVEST_FRONTS = ["Frente 4001", "Frente 4002", "Frente 4003"];
+    const DEFAULT_THIRD_HARVEST_FRONTS = ["Frente 4007", "Frente 4009"];
+    let ownHarvestFronts = [...DEFAULT_OWN_HARVEST_FRONTS];
+    let thirdHarvestFronts = [...DEFAULT_THIRD_HARVEST_FRONTS];
+    let frontOptions = [...ownHarvestFronts, ...thirdHarvestFronts];
     const externalCaneBases = [TYPES.FLORESTA_CANE, TYPES.VALE_CANE];
-    const machineProductionHarvestBaseOptions = [...frontOptions, ...externalCaneBases];
-    const machineProductionBaseOptions = [...machineProductionHarvestBaseOptions, TYPES.OWN_TRANSPORT, TYPES.THIRD_TRANSPORT];
+    let machineProductionHarvestBaseOptions = [...frontOptions, ...externalCaneBases];
+    let machineProductionBaseOptions = [...machineProductionHarvestBaseOptions, TYPES.OWN_TRANSPORT, TYPES.THIRD_TRANSPORT];
     const defaultNeedCmState = {
       fronts: [
         { front: "Frente 4001", plan: 2800, radius: 18, netWeight: 65, emptySpeed: 19.636363636363637, loadedSpeed: 17, emptyCycle: 55, t2: 30, t4: 45, loadedCycle: 60, currentRadius: 29, fieldRoundTrips: 0 },
@@ -3747,6 +3843,80 @@
       { key: "2026-09", label: "Set", start: "2026-09-01", end: "2026-09-30", days: 30, planned: 325368 },
       { key: "2026-10", label: "Out", start: "2026-10-01", end: "2026-10-22", days: 22, planned: 202042 }
     ];
+
+    const defaultSafra2027Months = [
+      { key: "2027-04", label: "Abr", start: "2027-04-15", end: "2027-04-30", days: 16, planned: 127424 },
+      { key: "2027-05", label: "Mai", start: "2027-05-01", end: "2027-05-31", days: 31, planned: 340665 },
+      { key: "2027-06", label: "Jun", start: "2027-06-01", end: "2027-06-30", days: 30, planned: 320580 },
+      { key: "2027-07", label: "Jul", start: "2027-07-01", end: "2027-07-31", days: 31, planned: 356190 },
+      { key: "2027-08", label: "Ago", start: "2027-08-01", end: "2027-08-31", days: 31, planned: 348204 },
+      { key: "2027-09", label: "Set", start: "2027-09-01", end: "2027-09-30", days: 30, planned: 310248 },
+      { key: "2027-10", label: "Out", start: "2027-10-01", end: "2027-10-17", days: 17, planned: 137850 }
+    ];
+
+    function normalizeFrontName(value) {
+      const raw = String(value || "").trim().replace(/\s+/g, " ");
+      if (!raw) return "";
+      if (/^\d{3,6}$/.test(raw)) return `Frente ${raw}`;
+      return raw;
+    }
+
+    function cleanFrontList(list, fallback = [], options = {}) {
+      const allowEmpty = Boolean(options.allowEmpty);
+      const seen = new Set();
+      const result = [];
+      (Array.isArray(list) ? list : []).forEach((item) => {
+        const clean = normalizeFrontName(item);
+        if (!clean) return;
+        const key = clean.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (seen.has(key)) return;
+        seen.add(key);
+        result.push(clean);
+      });
+      if (result.length) return result;
+      return allowEmpty && Array.isArray(list) ? [] : [...fallback];
+    }
+
+    function cloneSafraFronts(source) {
+      const hasSource = source && typeof source === "object";
+      const own = cleanFrontList(hasSource ? source.own : undefined, DEFAULT_OWN_HARVEST_FRONTS, { allowEmpty: false });
+      const ownKeys = new Set(own.map((item) => item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+      const rawThird = cleanFrontList(hasSource ? source.third : undefined, DEFAULT_THIRD_HARVEST_FRONTS, { allowEmpty: true });
+      const third = rawThird.filter((item) => !ownKeys.has(item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+      return { own, third };
+    }
+
+    function parseFrontsInput(text, fallback = [], options = {}) {
+      const raw = String(text || "").trim();
+      if (!raw) return options.allowEmpty ? [] : [...fallback];
+      return cleanFrontList(raw.split(/[,;\n]+/), fallback, options);
+    }
+
+    function applyActiveSafraFronts(frontsSource) {
+      const clean = cloneSafraFronts(frontsSource);
+      ownHarvestFronts = [...clean.own];
+      thirdHarvestFronts = [...clean.third];
+      frontOptions = [...ownHarvestFronts, ...thirdHarvestFronts];
+      machineProductionHarvestBaseOptions = [...frontOptions, ...externalCaneBases];
+      machineProductionBaseOptions = [...machineProductionHarvestBaseOptions, TYPES.OWN_TRANSPORT, TYPES.THIRD_TRANSPORT];
+      return clean;
+    }
+
+    function activeFrontNumbers() {
+      const nums = new Set();
+      frontOptions.forEach((front) => {
+        const matches = String(front || "").match(/\b\d{3,6}\b/g) || [];
+        matches.forEach((num) => nums.add(num));
+      });
+      return [...nums];
+    }
+
+    function formatFrontListLabel(list, emptyLabel = "Sem frentes cadastradas") {
+      const items = (list || []).map((item) => String(item || "").replace(/^Frente\s+/i, "").trim()).filter(Boolean);
+      if (!items.length) return emptyLabel;
+      if (items.length === 1) return `Frente ${items[0]}`;
+      return `Frentes ${items.slice(0, -1).join(", ")} e ${items[items.length - 1]}`;
+    }
 
     function normalizeSafraYear(value) {
       const parsed = Math.trunc(Number(value));
@@ -3813,15 +3983,25 @@
         return {
           year: DEFAULT_SAFRA_YEAR,
           tcd: 12000,
+          fronts: cloneSafraFronts(),
           months: defaultSafra2026Months.map((item) => ({ ...item }))
+        };
+      }
+      if (cleanYear === 2027) {
+        return {
+          year: 2027,
+          tcd: 12000,
+          fronts: cloneSafraFronts(),
+          months: defaultSafra2027Months.map((item) => ({ ...item }))
         };
       }
       return {
         year: cleanYear,
         tcd: 12000,
-        months: buildSafraMonthsFromRange(`${cleanYear}-04-23`, `${cleanYear}-10-22`, {
+        fronts: cloneSafraFronts(),
+        months: buildSafraMonthsFromRange(`${cleanYear}-04-15`, `${cleanYear}-10-17`, {
           year: cleanYear,
-          dailyPlanned: 10635
+          dailyPlanned: 10436
         })
       };
     }
@@ -3855,6 +4035,7 @@
       return {
         year: cleanYear,
         tcd: Math.max(0, Number(source && source.tcd !== undefined ? source.tcd : fallback.tcd) || 0),
+        fronts: cloneSafraFronts(source && source.fronts ? source.fronts : fallback.fronts),
         months: cleanMonths.length ? cleanMonths : fallback.months
       };
     }
@@ -3886,7 +4067,16 @@
         createdAt: "2026-04-23T00:00:00.000Z",
         updatedAt: "2026-04-23T00:00:00.000Z"
       });
+      const base2027 = normalizeSafraRegistryEntry({
+        year: 2027,
+        status: "active",
+        startDate: "2027-04-15",
+        endDate: "2027-10-17",
+        createdAt: "2026-12-02T00:00:00.000Z",
+        updatedAt: "2026-12-02T00:00:00.000Z"
+      });
       byYear.set(DEFAULT_SAFRA_YEAR, base2026);
+      byYear.set(2027, base2027);
       (list || []).forEach((item) => {
         const clean = normalizeSafraRegistryEntry(item);
         if (!clean) return;
@@ -3987,20 +4177,24 @@
     let safraPlan = loadSafraPlan(activeSafraYear);
     let safraPlanMonths = safraPlan.months;
     let safraPlanLocalUpdatedAt = "";
+    applyActiveSafraFronts(safraPlan.fronts);
 
     const defaultEntries = [];
-    const defaultTargets = {
-      ownFronts: ownHarvestFronts.map((front) => ({ front, target: 0 })),
-      thirdFronts: thirdHarvestFronts.map((front) => ({ front, target: 0 })),
-      transports: [
-        { type: TYPES.OWN_TRANSPORT, target: 0 },
-        { type: TYPES.THIRD_TRANSPORT, target: 0 }
-      ],
-      externalCanes: [
-        { type: TYPES.FLORESTA_CANE, target: 0 },
-        { type: TYPES.VALE_CANE, target: 0 }
-      ]
-    };
+    function buildDefaultTargets() {
+      return {
+        ownFronts: ownHarvestFronts.map((front) => ({ front, target: 0 })),
+        thirdFronts: thirdHarvestFronts.map((front) => ({ front, target: 0 })),
+        transports: [
+          { type: TYPES.OWN_TRANSPORT, target: 0 },
+          { type: TYPES.THIRD_TRANSPORT, target: 0 }
+        ],
+        externalCanes: [
+          { type: TYPES.FLORESTA_CANE, target: 0 },
+          { type: TYPES.VALE_CANE, target: 0 }
+        ]
+      };
+    }
+    const defaultTargets = buildDefaultTargets();
     const defaultFirebaseConfig = {
       apiKey: "AIzaSyAzbjjyK3eKjR1ssmx22NcXOTUt1p-i4AU",
       authDomain: "procucaodiaria.firebaseapp.com",
@@ -4182,6 +4376,7 @@
       fieldModeCardsWrap: document.querySelector("#fieldModeCardsWrap"),
       fieldModeSummaryWrap: document.querySelector("#fieldModeSummaryWrap"),
       entryDate: document.querySelector("#entryDate"),
+      frontCardsContainer: document.querySelector("#frontCards"),
       frontCards: [...document.querySelectorAll(".front-card")],
       frontWorkspace: document.querySelector("#frontWorkspace"),
       activeFrontTitle: document.querySelector("#activeFrontTitle"),
@@ -4300,6 +4495,13 @@
       applySafraPlanDatesBtn: document.querySelector("#applySafraPlanDatesBtn"),
       saveSafraPlanBtn: document.querySelector("#saveSafraPlanBtn"),
       safra2026ReferenceTableWrap: document.querySelector("#safra2026ReferenceTableWrap"),
+      safra2027ReferenceTableWrap: document.querySelector("#safra2027ReferenceTableWrap"),
+      ownFrontsSafraPill: document.querySelector("#ownFrontsSafraPill"),
+      thirdFrontsSafraPill: document.querySelector("#thirdFrontsSafraPill"),
+      newOwnFrontInput: document.querySelector("#newOwnFrontInput"),
+      addOwnFrontBtn: document.querySelector("#addOwnFrontBtn"),
+      newThirdFrontInput: document.querySelector("#newThirdFrontInput"),
+      addThirdFrontBtn: document.querySelector("#addThirdFrontBtn"),
       safraManagerStatusPill: document.querySelector("#safraManagerStatusPill"),
       safraManagerTableWrap: document.querySelector("#safraManagerTableWrap"),
       openSafraModalFromHistoryBtn: document.querySelector("#openSafraModalFromHistoryBtn"),
@@ -4312,6 +4514,8 @@
       newSafraEndInput: document.querySelector("#newSafraEndInput"),
       newSafraTcdInput: document.querySelector("#newSafraTcdInput"),
       newSafraDailyPlannedInput: document.querySelector("#newSafraDailyPlannedInput"),
+      newSafraOwnFrontsInput: document.querySelector("#newSafraOwnFrontsInput"),
+      newSafraThirdFrontsInput: document.querySelector("#newSafraThirdFrontsInput"),
       newSafraCloseCurrentCheck: document.querySelector("#newSafraCloseCurrentCheck"),
       newSafraCloseCurrentLabel: document.querySelector("#newSafraCloseCurrentLabel"),
       newSafraBackupCurrentCheck: document.querySelector("#newSafraBackupCurrentCheck"),
@@ -6321,9 +6525,11 @@
       if (remoteSafraPlan) {
         safraPlan = remoteSafraPlan;
         safraPlanMonths = safraPlan.months;
+        applyActiveSafraFronts(safraPlan.fronts);
         persistSafraPlan({ updatedAt: firebaseRemoteTimestamp(downloaded.meta, "safraPlanUpdatedAt") || new Date().toISOString() });
         renderSafraControls();
         renderSafraManager();
+        renderDynamicFrontUI();
       }
 
       if (remoteTargets) {
@@ -6479,7 +6685,9 @@
       if (!Array.isArray(payload) && payload.safraPlan) {
         safraPlan = cloneSafraPlan(payload.safraPlan, activeSafraYear);
         safraPlanMonths = safraPlan.months;
+        applyActiveSafraFronts(safraPlan.fronts);
         persistSafraPlan({ updatedAt: payload.safraPlanUpdatedAt || payload.exportedAt || new Date().toISOString() });
+        renderDynamicFrontUI();
       }
 
       if (!Array.isArray(payload) && payload.targets) {
@@ -11315,6 +11523,9 @@
       if (els.safra2026ReferenceTableWrap) {
         els.safra2026ReferenceTableWrap.hidden = activeSafraYear !== DEFAULT_SAFRA_YEAR;
       }
+      if (els.safra2027ReferenceTableWrap) {
+        els.safra2027ReferenceTableWrap.hidden = activeSafraYear !== 2027;
+      }
 
       const diffClass = (value) => value >= 0 ? "good" : "alert";
       const percentClass = (value) => value >= 100 ? "good" : value > 0 ? "" : "alert";
@@ -11416,9 +11627,9 @@
         production: productionByType(rows, type),
         target: targetForType(type) * targetDays,
         detail: type === TYPES.OWN_HARVEST
-          ? "Frentes 4001, 4002 e 4003"
+          ? formatFrontListLabel(ownHarvestFronts, "Sem frentes próprias")
           : type === TYPES.THIRD_HARVEST
-            ? "Frentes 4007 e 4009"
+            ? formatFrontListLabel(thirdHarvestFronts, "Sem frentes terceiras")
             : type === TYPES.FLORESTA_CANE
               ? "Cana recebida da Floresta"
               : type === TYPES.VALE_CANE
@@ -15765,10 +15976,13 @@
       const key = normalizeKey(text);
       const exact = machineProductionHarvestBaseOptions.find((item) => key.includes(normalizeKey(item)));
       if (exact) return exact;
-      const frontNumber = key.match(/\b(4001|4002|4003|4007|4009)\b/);
-      if (frontNumber) {
-        const byNumber = machineProductionHarvestBaseOptions.find((item) => normalizeKey(item).includes(frontNumber[1]));
-        if (byNumber) return byNumber;
+      const frontNums = activeFrontNumbers();
+      if (frontNums.length) {
+        const frontNumber = key.match(new RegExp(`\\b(${frontNums.join("|")})\\b`));
+        if (frontNumber) {
+          const byNumber = machineProductionHarvestBaseOptions.find((item) => normalizeKey(item).includes(frontNumber[1]));
+          if (byNumber) return byNumber;
+        }
       }
       if (key.includes("floresta")) return TYPES.FLORESTA_CANE;
       if (key.includes("vale")) return TYPES.VALE_CANE;
@@ -15780,7 +15994,8 @@
       const fileName = source.split(/[\\/]/).pop() || source;
       const cleanName = fileName.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim();
       const codeMatches = source.match(/\b\d{3,6}\b/g) || [];
-      const code = codeMatches.find((item) => !/^20\d{2}$/.test(item) && !/^(4001|4002|4003|4007|4009)$/.test(item));
+      const frontNumSet = new Set(activeFrontNumbers());
+      const code = codeMatches.find((item) => !/^20\d{2}$/.test(item) && !frontNumSet.has(item));
       if (code) return normalizeFleetCode(code);
       return String(fallback || cleanName || "Arquivo importado").trim();
     }
@@ -16662,19 +16877,52 @@
     }
 
     function renderTargets() {
+      if (els.ownFrontsSafraPill) {
+        els.ownFrontsSafraPill.textContent = `Safra ${activeSafraYear} · ${targets.ownFronts.length} frente${targets.ownFronts.length === 1 ? "" : "s"}`;
+      }
+      if (els.thirdFrontsSafraPill) {
+        els.thirdFrontsSafraPill.textContent = `Safra ${activeSafraYear} · ${targets.thirdFronts.length} frente${targets.thirdFronts.length === 1 ? "" : "s"}`;
+      }
+
       els.ownHarvesterTargetsBody.innerHTML = targets.ownFronts.map((row) => `
         <tr>
-          <td>${escapeHtml(row.front)}</td>
+          <td>
+            <input
+              class="front-name-input"
+              type="text"
+              value="${escapeHtml(row.front)}"
+              data-front-rename-section="own"
+              data-front-original="${escapeHtml(row.front)}"
+              aria-label="Nome da frente própria ${escapeHtml(row.front)}"
+            >
+          </td>
           <td>${targetNumberInput("ownFronts", row.front, row.target, `Meta diária ${row.front}`)}</td>
+          <td>
+            <button class="btn-link" type="button" data-front-remove-section="own" data-front-name="${escapeHtml(row.front)}">Remover</button>
+          </td>
         </tr>
       `).join("");
 
-      els.thirdFrontTargetsBody.innerHTML = targets.thirdFronts.map((row) => `
-        <tr>
-          <td>${escapeHtml(row.front)}</td>
-          <td>${targetNumberInput("thirdFronts", row.front, row.target, `Meta diária ${row.front}`)}</td>
-        </tr>
-      `).join("");
+      els.thirdFrontTargetsBody.innerHTML = targets.thirdFronts.length
+        ? targets.thirdFronts.map((row) => `
+          <tr>
+            <td>
+              <input
+                class="front-name-input"
+                type="text"
+                value="${escapeHtml(row.front)}"
+                data-front-rename-section="third"
+                data-front-original="${escapeHtml(row.front)}"
+                aria-label="Nome da frente terceira ${escapeHtml(row.front)}"
+              >
+            </td>
+            <td>${targetNumberInput("thirdFronts", row.front, row.target, `Meta diária ${row.front}`)}</td>
+            <td>
+              <button class="btn-link" type="button" data-front-remove-section="third" data-front-name="${escapeHtml(row.front)}">Remover</button>
+            </td>
+          </tr>
+        `).join("")
+        : '<tr><td colspan="3"><div class="empty-state">Nenhuma frente terceira cadastrada nesta safra. Use o campo acima para adicionar.</div></td></tr>';
 
       els.transportTargetsBody.innerHTML = targets.transports.map((row) => `
         <tr>
@@ -16754,10 +17002,10 @@
       const count = entries.filter((row) => row.type === type).length + 1;
       const suffix = String(count).padStart(2, "0");
       if (type === TYPES.OWN_HARVEST) {
-        return { type, front: ownHarvestFronts[(count - 1) % ownHarvestFronts.length], fleet: "", production: 0, equipmentQuantity: 0, averageKm: 0, note: "" };
+        return { type, front: ownHarvestFronts.length ? ownHarvestFronts[(count - 1) % ownHarvestFronts.length] : "", fleet: "", production: 0, equipmentQuantity: 0, averageKm: 0, note: "" };
       }
       if (type === TYPES.THIRD_HARVEST) {
-        return { type, front: thirdHarvestFronts[(count - 1) % thirdHarvestFronts.length], fleet: "", production: 0, equipmentQuantity: 0, averageKm: 0, note: "" };
+        return { type, front: thirdHarvestFronts.length ? thirdHarvestFronts[(count - 1) % thirdHarvestFronts.length] : "", fleet: "", production: 0, equipmentQuantity: 0, averageKm: 0, note: "" };
       }
       if (type === TYPES.OWN_TRANSPORT) {
         return { type, front: "", fleet: "", production: 0, equipmentQuantity: 0, averageKm: 0, note: "" };
@@ -19862,9 +20110,13 @@
       if (button.dataset.machineAction === "delete") deleteMachineProduction(button.dataset.id);
     });
 
-    els.frontCards.forEach((card) => {
-      card.addEventListener("click", () => openFrontWorkspace(card.dataset.front, card.dataset.type));
-    });
+    if (els.frontCardsContainer) {
+      els.frontCardsContainer.addEventListener("click", (event) => {
+        const card = event.target.closest(".front-card");
+        if (!card) return;
+        openFrontWorkspace(card.dataset.front, card.dataset.type);
+      });
+    }
 
     document.querySelector("#closeFrontWorkspaceBtn").addEventListener("click", closeFrontWorkspace);
     document.querySelector("#addManualFrontBtn").addEventListener("click", addManualFrontProduction);
@@ -20215,6 +20467,238 @@
       `;
     }
 
+    function rebuildSelectOptions(selectEl, options, fallbackValue = "") {
+      if (!selectEl) return;
+      const previous = selectEl.value;
+      selectEl.innerHTML = options.map((item) => `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</option>`).join("");
+      const hasPrev = options.some((item) => item.value === previous);
+      selectEl.value = hasPrev ? previous : (fallbackValue || (options[0] ? options[0].value : ""));
+    }
+
+    function renderDynamicFrontUI() {
+      if (els.frontCardsContainer) {
+        const cardsHtml = [
+          ...ownHarvestFronts.map((front) => `
+            <button class="front-card" type="button" data-front="${escapeHtml(front)}" data-type="${escapeHtml(TYPES.OWN_HARVEST)}" aria-pressed="false">
+              <strong>${escapeHtml(front)}</strong>
+              <span>Própria · lançar total</span>
+            </button>
+          `),
+          ...thirdHarvestFronts.map((front) => `
+            <button class="front-card" type="button" data-front="${escapeHtml(front)}" data-type="${escapeHtml(TYPES.THIRD_HARVEST)}" aria-pressed="false">
+              <strong>${escapeHtml(front)}</strong>
+              <span>Terceira · lançar produção</span>
+            </button>
+          `),
+          `
+            <button class="front-card" type="button" data-type="${escapeHtml(TYPES.FLORESTA_CANE)}" aria-pressed="false">
+              <strong>Cana Floresta</strong>
+              <span>Outra unidade · lançar total</span>
+            </button>
+          `,
+          `
+            <button class="front-card" type="button" data-type="${escapeHtml(TYPES.VALE_CANE)}" aria-pressed="false">
+              <strong>Cana Vale</strong>
+              <span>Outra unidade · lançar total</span>
+            </button>
+          `,
+          `
+            <button class="front-card" type="button" data-type="${escapeHtml(TYPES.OWN_TRANSPORT)}" aria-pressed="false">
+              <strong>Transporte Próprio</strong>
+              <span>Lançar total transportado</span>
+            </button>
+          `,
+          `
+            <button class="front-card" type="button" data-type="${escapeHtml(TYPES.THIRD_TRANSPORT)}" aria-pressed="false">
+              <strong>Transporte Terceiro</strong>
+              <span>Lançar total transportado</span>
+            </button>
+          `
+        ].join("");
+        els.frontCardsContainer.innerHTML = cardsHtml;
+        els.frontCards = [...els.frontCardsContainer.querySelectorAll(".front-card")];
+      }
+
+      const originBaseOptions = [
+        ...frontOptions.map((front) => ({ value: front, label: front })),
+        { value: TYPES.FLORESTA_CANE, label: TYPES.FLORESTA_CANE },
+        { value: TYPES.VALE_CANE, label: TYPES.VALE_CANE },
+        { value: TYPES.OWN_TRANSPORT, label: TYPES.OWN_TRANSPORT },
+        { value: TYPES.THIRD_TRANSPORT, label: TYPES.THIRD_TRANSPORT }
+      ];
+
+      rebuildSelectOptions(els.reportsOriginFilter, [
+        { value: "all", label: "Todas as origens" },
+        ...originBaseOptions
+      ], "all");
+
+      rebuildSelectOptions(els.patioEntryFront, [
+        { value: "", label: "Selecione" },
+        ...frontOptions.map((front) => ({ value: front, label: front }))
+      ], "");
+
+      rebuildSelectOptions(els.machineFrontFilter, [
+        { value: "all", label: "Todas as frentes e transportes" },
+        ...originBaseOptions
+      ], "all");
+
+      const defaultFrontValue = ownHarvestFronts[0] || frontOptions[0] || TYPES.FLORESTA_CANE;
+      rebuildSelectOptions(els.machineFront, originBaseOptions, defaultFrontValue);
+      rebuildSelectOptions(els.machineImportFront, originBaseOptions, defaultFrontValue);
+
+      renderOptions();
+    }
+
+    function syncNeedCmFrontsWithList(frontList, sourceState = needCmState, renameMap = new Map()) {
+      const clean = cloneNeedCmState(sourceState);
+      const existingByKey = new Map();
+      (clean.fronts || []).forEach((row) => {
+        const mappedName = renameMap.get(normalizeKey(row.front)) || row.front;
+        existingByKey.set(normalizeKey(mappedName), { ...row, front: mappedName });
+      });
+      const defaultByKey = new Map(defaultNeedCmState.fronts.map((row) => [normalizeKey(row.front), row]));
+      clean.fronts = (frontList || []).map((front) => {
+        const key = normalizeKey(front);
+        const matched = existingByKey.get(key) || defaultByKey.get(key);
+        if (matched) return { ...matched, front };
+        return {
+          front,
+          plan: 2000,
+          radius: 35,
+          netWeight: 65,
+          emptySpeed: 25,
+          loadedSpeed: 20,
+          emptyCycle: 84,
+          t2: clean.params.t2 || 30,
+          t4: clean.params.t4 || 45,
+          loadedCycle: 105,
+          currentRadius: 35,
+          fieldRoundTrips: 0
+        };
+      });
+      return clean;
+    }
+
+    async function commitSafraFrontsChange(nextOwn, nextThird, options = {}) {
+      const renameMap = options.renameMap || new Map();
+      const prevTargets = getCleanTargets(targets);
+      const remappedOwnTargets = prevTargets.ownFronts.map((row) => ({
+        ...row,
+        front: renameMap.get(normalizeKey(row.front)) || row.front
+      }));
+      const remappedThirdTargets = prevTargets.thirdFronts.map((row) => ({
+        ...row,
+        front: renameMap.get(normalizeKey(row.front)) || row.front
+      }));
+
+      const cleanFronts = applyActiveSafraFronts({ own: nextOwn, third: nextThird });
+      safraPlan = cloneSafraPlan({ ...safraPlan, fronts: cleanFronts }, activeSafraYear);
+      safraPlanMonths = safraPlan.months;
+      persistSafraPlan();
+
+      targets = cloneTargets({
+        ...prevTargets,
+        ownFronts: remappedOwnTargets,
+        thirdFronts: remappedThirdTargets
+      });
+      persistTargets();
+
+      needCmState = syncNeedCmFrontsWithList(frontOptions, needCmState, renameMap);
+      persistNeedCmState();
+
+      closeFrontWorkspace();
+      renderDynamicFrontUI();
+      renderTargets();
+      renderEntry();
+      renderDashboard();
+      renderManagementReports();
+      renderPatio();
+      renderMachineProductions();
+      renderNeedCm();
+      renderConference();
+      renderHistory();
+
+      if (options.auditMessage) {
+        addAuditEntry("frentes", options.auditMessage);
+      }
+
+      await syncOrQueue("upload-all", { source: "safra-fronts-change", year: activeSafraYear }, () => uploadAllDataToFirebase({
+        silent: true,
+        safraYear: activeSafraYear,
+        pendingMessage: `Salvando frentes da Safra ${activeSafraYear} no Firebase...`,
+        successStatus: `Frentes da Safra ${activeSafraYear} atualizadas no Firebase.`
+      }));
+
+      if (options.toastMessage) {
+        showToast(options.toastMessage);
+      }
+    }
+
+    async function addSafraFront(section, rawName) {
+      const cleanName = normalizeFrontName(rawName);
+      if (!cleanName) {
+        showToast("Digite o nome ou número da frente (ex.: 4004 ou Frente 4004).");
+        return;
+      }
+      if (frontOptions.some((item) => sameText(item, cleanName))) {
+        showToast(`${cleanName} já está cadastrada na Safra ${activeSafraYear}.`);
+        return;
+      }
+      const nextOwn = section === "own" ? [...ownHarvestFronts, cleanName] : [...ownHarvestFronts];
+      const nextThird = section === "third" ? [...thirdHarvestFronts, cleanName] : [...thirdHarvestFronts];
+      await commitSafraFrontsChange(nextOwn, nextThird, {
+        auditMessage: `${cleanName} adicionada (${section === "own" ? "própria" : "terceira"}) na Safra ${activeSafraYear}.`,
+        toastMessage: `${cleanName} adicionada na Safra ${activeSafraYear}.`
+      });
+    }
+
+    async function renameSafraFront(section, oldName, rawNewName) {
+      const cleanNew = normalizeFrontName(rawNewName);
+      if (!cleanNew || sameText(oldName, cleanNew)) {
+        renderTargets();
+        return;
+      }
+      const alreadyExists = frontOptions.some((item) => !sameText(item, oldName) && sameText(item, cleanNew));
+      if (alreadyExists) {
+        showToast(`Já existe uma frente chamada ${cleanNew} na Safra ${activeSafraYear}.`);
+        renderTargets();
+        return;
+      }
+      const renameMap = new Map([[normalizeKey(oldName), cleanNew]]);
+      const nextOwn = section === "own"
+        ? ownHarvestFronts.map((item) => sameText(item, oldName) ? cleanNew : item)
+        : [...ownHarvestFronts];
+      const nextThird = section === "third"
+        ? thirdHarvestFronts.map((item) => sameText(item, oldName) ? cleanNew : item)
+        : [...thirdHarvestFronts];
+      await commitSafraFrontsChange(nextOwn, nextThird, {
+        renameMap,
+        auditMessage: `Frente renomeada de ${oldName} para ${cleanNew} na Safra ${activeSafraYear}.`,
+        toastMessage: `Frente atualizada para ${cleanNew} na Safra ${activeSafraYear}.`
+      });
+    }
+
+    async function removeSafraFront(section, frontName) {
+      if (section === "own" && ownHarvestFronts.length <= 1) {
+        showToast("Mantenha pelo menos 1 frente própria cadastrada.");
+        return;
+      }
+      const confirmed = window.confirm(
+        `Remover ${frontName} da Safra ${activeSafraYear}?\n\nLançamentos já salvos continuam no histórico, e as outras safras não serão alteradas.`
+      );
+      if (!confirmed) return;
+      const nextOwn = section === "own"
+        ? ownHarvestFronts.filter((item) => !sameText(item, frontName))
+        : [...ownHarvestFronts];
+      const nextThird = section === "third"
+        ? thirdHarvestFronts.filter((item) => !sameText(item, frontName))
+        : [...thirdHarvestFronts];
+      await commitSafraFrontsChange(nextOwn, nextThird, {
+        auditMessage: `${frontName} removida da Safra ${activeSafraYear}.`,
+        toastMessage: `${frontName} removida da Safra ${activeSafraYear}.`
+      });
+    }
+
     function updateNewSafraModalYearLabels() {
       const nextYear = normalizeSafraYear(els.newSafraYearInput?.value || activeSafraYear + 1);
       if (els.confirmCreateSafraBtn) {
@@ -20235,18 +20719,20 @@
       if (!els.safraModal) return;
       const highestYear = safraRegistry.reduce((max, item) => Math.max(max, item.year), DEFAULT_SAFRA_YEAR);
       const suggestedYear = highestYear + 1;
-      const currentFirst = safraPlanMonths[0]?.start || `${activeSafraYear}-04-23`;
-      const currentLast = safraPlanMonths[safraPlanMonths.length - 1]?.end || `${activeSafraYear}-10-22`;
-      const startSuffix = currentFirst.slice(4) || "-04-23";
-      const endSuffix = currentLast.slice(4) || "-10-22";
+      const currentFirst = safraPlanMonths[0]?.start || `${activeSafraYear}-04-15`;
+      const currentLast = safraPlanMonths[safraPlanMonths.length - 1]?.end || `${activeSafraYear}-10-17`;
+      const startSuffix = currentFirst.slice(4) || "-04-15";
+      const endSuffix = currentLast.slice(4) || "-10-17";
 
       els.newSafraYearInput.value = String(suggestedYear);
       els.newSafraStartInput.value = `${suggestedYear}${startSuffix}`;
       els.newSafraEndInput.value = `${suggestedYear}${endSuffix}`;
       els.newSafraTcdInput.value = String(safraPlan.tcd || 12000);
-      const currentTotalDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0) || 183;
-      const currentTotalPlanned = safraPlanMonths.reduce((sum, item) => sum + item.planned, 0) || 1946206;
+      const currentTotalDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0) || 186;
+      const currentTotalPlanned = safraPlanMonths.reduce((sum, item) => sum + item.planned, 0) || 1941161;
       els.newSafraDailyPlannedInput.value = String(Math.round(currentTotalPlanned / currentTotalDays));
+      if (els.newSafraOwnFrontsInput) els.newSafraOwnFrontsInput.value = ownHarvestFronts.join(", ");
+      if (els.newSafraThirdFrontsInput) els.newSafraThirdFrontsInput.value = thirdHarvestFronts.join(", ");
       els.newSafraCloseCurrentCheck.checked = true;
       els.newSafraBackupCurrentCheck.checked = true;
       els.newSafraCopyTargetsCheck.checked = true;
@@ -20310,6 +20796,7 @@
       safraPlan = loadSafraPlan(activeSafraYear);
       safraPlanMonths = safraPlan.months;
       safraPlanLocalUpdatedAt = loadLocalTimestamp(safraStorageKey(SAFRA_PLAN_SYNC_KEY));
+      applyActiveSafraFronts(safraPlan.fronts);
 
       records = loadRecords();
       targets = loadTargets();
@@ -20342,7 +20829,7 @@
 
       renderSafraControls();
       renderSafraManager();
-      renderOptions();
+      renderDynamicFrontUI();
       renderPendingSyncQueue();
       renderAutoBackups();
       renderAuditLog();
@@ -20410,7 +20897,7 @@
     async function createAndSwitchSafra() {
       const nextYearRaw = Math.trunc(Number(els.newSafraYearInput?.value));
       if (!Number.isFinite(nextYearRaw) || nextYearRaw < 2020 || nextYearRaw > 2100) {
-        showToast("Informe um ano válido para a nova safra (ex.: 2027).");
+        showToast("Informe um ano válido para a nova safra (ex.: 2028).");
         return;
       }
 
@@ -20424,16 +20911,20 @@
       }
 
       const previousYear = activeSafraYear;
-      const startDate = normalizeRecordDate(els.newSafraStartInput?.value) || `${nextYearRaw}-04-23`;
-      const endDate = normalizeRecordDate(els.newSafraEndInput?.value) || `${nextYearRaw}-10-22`;
+      const startDate = normalizeRecordDate(els.newSafraStartInput?.value) || `${nextYearRaw}-04-15`;
+      const endDate = normalizeRecordDate(els.newSafraEndInput?.value) || `${nextYearRaw}-10-17`;
       const [cleanStart, cleanEnd] = startDate <= endDate ? [startDate, endDate] : [endDate, startDate];
       const tcd = Math.max(0, parseNumber(els.newSafraTcdInput?.value) || 12000);
-      const dailyPlanned = Math.max(0, parseNumber(els.newSafraDailyPlannedInput?.value) || 10635);
+      const dailyPlanned = Math.max(0, parseNumber(els.newSafraDailyPlannedInput?.value) || 10436);
       const closeCurrent = Boolean(els.newSafraCloseCurrentCheck?.checked);
       const backupCurrent = Boolean(els.newSafraBackupCurrentCheck?.checked);
       const copyTargets = Boolean(els.newSafraCopyTargetsCheck?.checked);
       const copyNeedCm = Boolean(els.newSafraCopyNeedCmCheck?.checked);
       const copyPlanPattern = Boolean(els.newSafraCopyPlanPatternCheck?.checked);
+      const newOwnFronts = parseFrontsInput(els.newSafraOwnFrontsInput?.value, ownHarvestFronts, { allowEmpty: false });
+      const newThirdFronts = parseFrontsInput(els.newSafraThirdFrontsInput?.value, thirdHarvestFronts, { allowEmpty: true });
+      const newFronts = cloneSafraFronts({ own: newOwnFronts, third: newThirdFronts });
+      const allNewFronts = [...newFronts.own, ...newFronts.third];
       const now = new Date().toISOString();
 
       createAutoBackup(`Fechamento / transição da Safra ${previousYear} para ${nextYearRaw}`, { skipAudit: true });
@@ -20450,15 +20941,34 @@
         }
       }
 
-      const copiedTargets = copyTargets ? getCleanTargets() : cloneTargets(defaultTargets);
-      const copiedNeedCm = copyNeedCm ? cloneNeedCmState(needCmState) : cloneNeedCmState(defaultNeedCmState);
+      const prevCleanTargets = getCleanTargets();
+      const copiedTargets = copyTargets
+        ? {
+          ownFronts: newFronts.own.map((front) => ({
+            front,
+            target: prevCleanTargets.ownFronts.find((r) => sameText(r.front, front))?.target || 0
+          })),
+          thirdFronts: newFronts.third.map((front) => ({
+            front,
+            target: prevCleanTargets.thirdFronts.find((r) => sameText(r.front, front))?.target || 0
+          })),
+          transports: prevCleanTargets.transports,
+          externalCanes: prevCleanTargets.externalCanes
+        }
+        : {
+          ownFronts: newFronts.own.map((front) => ({ front, target: 0 })),
+          thirdFronts: newFronts.third.map((front) => ({ front, target: 0 })),
+          transports: buildDefaultTargets().transports,
+          externalCanes: buildDefaultTargets().externalCanes
+        };
+      const copiedNeedCm = syncNeedCmFrontsWithList(allNewFronts, copyNeedCm ? needCmState : defaultNeedCmState);
       const newMonths = buildSafraMonthsFromRange(cleanStart, cleanEnd, {
         year: nextYearRaw,
         dailyPlanned,
         existingMonths: copyPlanPattern ? safraPlanMonths : [],
         matchByMonthNumber: copyPlanPattern
       });
-      const newPlan = cloneSafraPlan({ year: nextYearRaw, tcd, months: newMonths }, nextYearRaw);
+      const newPlan = cloneSafraPlan({ year: nextYearRaw, tcd, fronts: newFronts, months: newMonths }, nextYearRaw);
 
       safraRegistry = cleanSafraRegistryList([
         ...safraRegistry,
@@ -20519,15 +21029,15 @@
         return;
       }
       const tcd = Math.max(0, parseNumber(els.safraPlanTcdInput?.value));
-      const existingDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0) || 183;
+      const existingDays = safraPlanMonths.reduce((sum, item) => sum + item.days, 0) || 186;
       const existingPlanned = safraPlanMonths.reduce((sum, item) => sum + item.planned, 0);
-      const dailyPlanned = existingPlanned > 0 ? Math.round(existingPlanned / existingDays) : 10635;
+      const dailyPlanned = existingPlanned > 0 ? Math.round(existingPlanned / existingDays) : 10436;
       const updatedMonths = buildSafraMonthsFromRange(startDate, endDate, {
         year: activeSafraYear,
         dailyPlanned,
         existingMonths: safraPlanMonths
       });
-      safraPlan = cloneSafraPlan({ year: activeSafraYear, tcd, months: updatedMonths }, activeSafraYear);
+      safraPlan = cloneSafraPlan({ year: activeSafraYear, tcd, fronts: safraPlan.fronts, months: updatedMonths }, activeSafraYear);
       safraPlanMonths = safraPlan.months;
       renderSafraRealMonth();
       showToast("Meses do planejamento atualizados. Clique em Salvar planejamento para gravar.");
@@ -20543,7 +21053,7 @@
         const planned = input ? Math.max(0, parseNumber(input.value)) : month.planned;
         return { ...month, planned };
       });
-      safraPlan = cloneSafraPlan({ year: activeSafraYear, tcd, months: updatedMonths }, activeSafraYear);
+      safraPlan = cloneSafraPlan({ year: activeSafraYear, tcd, fronts: safraPlan.fronts, months: updatedMonths }, activeSafraYear);
       safraPlanMonths = safraPlan.months;
       persistSafraPlan();
       renderSafraControls();
@@ -20565,6 +21075,46 @@
         ? `Planejamento da Safra ${activeSafraYear} salvo localmente e no Firebase.`
         : `Planejamento da Safra ${activeSafraYear} salvo localmente.`);
     }
+
+    if (els.addOwnFrontBtn && els.newOwnFrontInput) {
+      els.addOwnFrontBtn.addEventListener("click", async () => {
+        await addSafraFront("own", els.newOwnFrontInput.value);
+        els.newOwnFrontInput.value = "";
+      });
+      els.newOwnFrontInput.addEventListener("keydown", async (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        await addSafraFront("own", els.newOwnFrontInput.value);
+        els.newOwnFrontInput.value = "";
+      });
+    }
+
+    if (els.addThirdFrontBtn && els.newThirdFrontInput) {
+      els.addThirdFrontBtn.addEventListener("click", async () => {
+        await addSafraFront("third", els.newThirdFrontInput.value);
+        els.newThirdFrontInput.value = "";
+      });
+      els.newThirdFrontInput.addEventListener("keydown", async (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        await addSafraFront("third", els.newThirdFrontInput.value);
+        els.newThirdFrontInput.value = "";
+      });
+    }
+
+    [els.ownHarvesterTargetsBody, els.thirdFrontTargetsBody].forEach((body) => {
+      if (!body) return;
+      body.addEventListener("change", (event) => {
+        const input = event.target.closest("input[data-front-rename-section]");
+        if (!input) return;
+        renameSafraFront(input.dataset.frontRenameSection, input.dataset.frontOriginal, input.value);
+      });
+      body.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-front-remove-section]");
+        if (!button) return;
+        removeSafraFront(button.dataset.frontRemoveSection, button.dataset.frontName);
+      });
+    });
 
     if (els.activeSafraSelect) {
       els.activeSafraSelect.addEventListener("change", () => {
@@ -20596,8 +21146,8 @@
       els.newSafraYearInput.addEventListener("input", () => {
         const yearVal = Math.trunc(Number(els.newSafraYearInput.value));
         if (yearVal >= 2020 && yearVal <= 2100) {
-          const startSuffix = (els.newSafraStartInput.value || `${yearVal}-04-23`).slice(4) || "-04-23";
-          const endSuffix = (els.newSafraEndInput.value || `${yearVal}-10-22`).slice(4) || "-10-22";
+          const startSuffix = (els.newSafraStartInput.value || `${yearVal}-04-15`).slice(4) || "-04-15";
+          const endSuffix = (els.newSafraEndInput.value || `${yearVal}-10-17`).slice(4) || "-10-17";
           els.newSafraStartInput.value = `${yearVal}${startSuffix}`;
           els.newSafraEndInput.value = `${yearVal}${endSuffix}`;
         }
@@ -20631,9 +21181,9 @@
     applyTheme(currentTheme);
     renderSafraControls();
     renderSafraManager();
+    renderDynamicFrontUI();
     renderFirebaseConfigForm();
     renderFirebaseStatus();
-    renderOptions();
     renderPendingSyncQueue();
     persistAutoBackups({ silent: true });
     renderAutoBackups();

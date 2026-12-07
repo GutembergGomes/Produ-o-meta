@@ -49,7 +49,8 @@ Abra o arquivo `index.html` no navegador.
   - Todos os dados da **Safra 2026** (lançamentos diários, tempo de pátio, paradas, reduções, máquinas, fechamentos e metas) permanecem intactos no navegador e no Firebase (`productionApps/cambui`).
   - É possível marcar automaticamente a Safra 2026 como **Finalizada**, baixar um backup JSON de segurança da Safra 2026 e escolher se deseja copiar as **Metas Diárias** e parâmetros de **Necessidade CM** para a nova safra.
   - A nova safra (ex.: **2027**) inicia com base limpa e é salva de forma isolada no navegador e no Firebase (`productionApps/cambui-2027`), com a lista de safras sincronizada entre computadores (`productionApps/cambui-safras`).
-- Na aba **Metas Diárias**, o painel **Planejamento Safra** permite ajustar a data de início, data de término, moagem tcd e o previsto mensal de cada safra.
+- A **Safra 2027** já vem pré-cadastrada com o planejamento oficial (`15/04/2027` a `17/10/2027`, `186` dias de safra, `1.941.161 t` de moagem prevista e parâmetros industriais de referência).
+- Na aba **Metas Diárias**, além de editar as datas e o previsto mensal, você pode **adicionar, renomear ou remover frentes próprias e terceiras** de forma independente para cada safra (por exemplo, alterar as frentes da Safra 2027 sem afetar as frentes de 2026). A alteração atualiza automaticamente Lançamento Diário, Metas, Relatórios, Tempo de Pátio, Produção das Máquinas, Necessidade CM e importação por OCR/PDF.
 - Você pode voltar para a **Safra 2026** a qualquer momento pelo seletor no topo para consultar dashboards, relatórios gerenciais, PDFs e CSVs.
 
 ## Backup e Firebase
